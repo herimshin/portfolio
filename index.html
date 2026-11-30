@@ -255,9 +255,9 @@ const CASES = [
  { id:'thesis', yr:'2026–27', org:'EDHEC Business School', place:'Lille / Paris', when:'In progress', role:'Master’s thesis', type:'MSc Data Analytics & AI',
    title:'Teaching a model to count stitches',
    tags:'Computer vision · Data pipeline',
-   q:'Knitters count stitches by hand on their fabric, and lose their place. Can a camera do it for them?',
+   q:'Knitters count the live stitches on their needle and cable by hand, and lose their place. Can a camera do it for them?',
    did:[
-     'Built a pipeline to collect photos of hand-knitted fabric.',
+     'Built a pipeline to collect photos of live stitches on needles and cables.',
      'Next: training and testing a computer-vision model that counts the stitches.',
      'Designed so the model can ship as a Knitflow feature.'
    ],
@@ -378,8 +378,8 @@ const FR_CASES = {
     tools:['Amplitude','Swift','SwiftUI','Supabase','Figma','Assistants de code IA'] },
   thesis:{ role:'Mémoire de master', when:'En cours',
     title:'Apprendre à un modèle à compter les mailles',
-    q:'Les tricoteurs comptent leurs mailles à la main et perdent le fil. Une caméra peut-elle le faire pour eux ?',
-    did:['Un pipeline de collecte de photos de tricots faits main.',
+    q:'Les tricoteurs comptent à la main les mailles en cours sur l’aiguille et le câble, et perdent le fil. Une caméra peut-elle le faire pour eux ?',
+    did:['Un pipeline de collecte de photos de mailles en cours sur aiguilles et câbles.',
       'Prochaine étape : entraîner et tester un modèle de vision par ordinateur qui compte les mailles.',
       'Conçu pour devenir une fonctionnalité de Knitflow.'],
     res:'Le pipeline de données est en place ; la collecte de photos est en cours.',
@@ -511,7 +511,7 @@ function figFor(id){
   if(id==='berluti') return `<div class="cbox wide"><img src="${A.bl_full}" alt="Berluti boutique facade, Paris"></div>`;
   if(id==='richemont') return `<div class="cbox"><div class="v paper rm"><img src="${A.rm_maisons}" alt="Richemont and its maisons"></div></div>`;
   if(id==='knitflow') return `<div class="cbox"><div class="v phones"><img src="${A.kf_projects}" alt=""><img src="${A.kf_patterns}" alt="Knitflow app screens"><img src="${A.kf_yarn}" alt=""></div></div>`;
-  if(id==='thesis') return `<div class="cbox thc"><img src="${A.t_cover}" alt="Knitted fabric with each stitch on the needle marked and counted: 20 stitches"></div><p class="note">${T('note')}</p>`;
+  if(id==='thesis') return `<div class="cbox thc"><img src="${A.t_cover}" alt="Live stitches on the needle, each one marked and counted: 20 stitches"></div><p class="note">${T('note')}</p>`;
   if(id==='asiance') return `<div class="cbox rep"><img src="${A.as_p1}" alt="Asiance report on pop-up strategies in luxury, cover"><img src="${A.as_p3}" alt="Report page: pop-up store search trend in Korea by age group, and share of Gen Z who visited a pop-up"></div><p class="note">${T('repnote')}</p>`;
   if(k) return `<div class="cbox">${k.v()}</div>`;
   return `<div class="cbox"><div class="v paper logo" style="height:56%"><img src="${A.f_coloso}" alt="Coloso logo" style="width:56%"></div></div>`;
