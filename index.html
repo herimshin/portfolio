@@ -531,7 +531,7 @@ function fcChart(kind){
 }
 function vxChart(kind){
   const D=A.vxdata, fr=LANG==='fr', nar=window.matchMedia&&matchMedia('(max-width:640px)').matches;
-  const ink='#2E2E2E', grey='#B9B9B2', acc='#6E1E2E', mute='#77776F', grid='#DCDCD6';
+  const ink='#2E2E2E', grey='#C99AA3', acc='#6E1E2E', mute='#77776F', grid='#DCDCD6';
   const bins=[]; for(let b=20;b<57.5;b+=2.5) bins.push([b,D.pl.filter(v=>v>=b&&v<b+2.5).length]);
   const nf=v=>fr?String(v).replace('.',','):String(v);
   if(kind==='card'||kind==='pl'){
