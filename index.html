@@ -78,7 +78,12 @@ html[lang=fr] .cta .btn{padding-left:14px;padding-right:14px}
 .jr.nx .g::before{background:var(--accent);border-color:var(--accent)}
 .jr .tgs{display:flex;gap:14px;margin-top:5px;font-size:12px}
 .jr .tg{display:inline-flex;align-items:center;gap:6px;color:var(--mute)}
-.jr .tg svg{width:16px;height:16px;fill:currentColor;flex:none}
+.jr .tg svg,.jkey svg{width:16px;height:16px;flex:none}
+.jkey{display:flex;gap:22px;font-size:13px;margin:-12px 0 22px}
+.jkey span{display:inline-flex;align-items:center;gap:7px}
+.jkey .c,.jr .tg.c{color:var(--accent)}.jkey .d,.jr .tg.d{color:var(--ink)}
+.jr .bx b .tgs{display:inline-flex;gap:7px;margin:0 0 0 9px;vertical-align:-2px}
+.jr .bx q{display:block;margin-top:6px;font-style:italic;color:var(--mute);quotes:"\201C" "\201D" "\2018" "\2019"}
 .jr .tg.c{color:var(--accent)}.jr .tg.d{color:var(--ink)}
 .jov-ov{margin:6px 0 10px}
 .jov-ov svg{display:block;width:100%;height:auto}
@@ -741,29 +746,31 @@ document.getElementById('side').innerHTML = sideHTML();
 
 /* journey: two threads, craft & culture vs data, meeting in luxury */
 const JR = [
-  {k:'c', ch:'Seoul', fch:'Séoul', y:'2015–2018', o:'Anyang Arts High School', en:'Creative writing', fr:'Création littéraire'},
-  {k:'c', y:'2019–2023', o:'Sejong University', en:'Cultural Industry Management and Education', fr:'Management des industries culturelles et sciences de l’éducation'},
-  {k:'m', y:'2022', o:'Coloso', to:'coloso', en:'Digital Marketer at an online school for art and craft classes: dashboards and reports', fr:'Digital Marketer dans une école en ligne de cours d’art et d’artisanat : tableaux de bord et reportings'},
-  {k:'d', y:'2022–2023', o:'Alarmy', to:'alarmy', en:'App Product Data Analyst', fr:'App Product Data Analyst'},
-  {k:'m', y:'2023–2024', o:'Asiance', to:'asiance', en:'Data and digital strategy for luxury houses, Seoul', fr:'Data et stratégie digitale pour des maisons de luxe, Séoul'},
-  {k:'d', ch:'France', y:'2024', o:'EDHEC Business School', en:'Moved to France. Grande École + MSc Data & AI', fr:'Arrivée en France. Grande École + MSc Data & AI'},
-  {k:'m', y:'2025 – now', o:'Knitflow', to:'knitflow', en:'My own knitting app, designed and built by me', fr:'Mon application de tricot, conçue et développée par moi'},
-  {k:'m', y:'2025', o:'Berluti (LVMH)', to:'berluti', en:'Client and sales data at a leather-goods house', fr:'Données clients et ventes chez un maroquinier'},
-  {k:'m', y:'2026', o:'Richemont', to:'richemont', en:'Market intelligence for jewellery and watch maisons', fr:'Market intelligence pour des maisons de joaillerie et d’horlogerie'},
-  {k:'m', y:'2026–2027', o:'EDHEC thesis', to:'thesis', en:'Counting knitting stitches with computer vision', fr:'Compter les mailles de tricot par vision par ordinateur'},
+  {k:'c', ch:'Seoul', fch:'Séoul', y:'2015–2018', o:'Anyang Arts High School', q:'I learned to tell stories before I learned to count.', fq:'J’ai appris à raconter des histoires avant d’apprendre à compter.', en:'Creative writing', fr:'Création littéraire'},
+  {k:'c', y:'2019–2023', o:'Sejong University', q:'Culture is made by people, and it is also a business.', fq:'La culture est faite par des personnes, et c’est aussi un métier.', en:'Cultural Industry Management and Education', fr:'Management des industries culturelles et sciences de l’éducation'},
+  {k:'m', y:'2022', o:'Coloso', q:'My first dashboards, for a school that teaches art.', fq:'Mes premiers tableaux de bord, pour une école qui enseigne l’art.', to:'coloso', en:'Digital Marketer at an online school for art and craft classes: dashboards and reports', fr:'Digital Marketer dans une école en ligne de cours d’art et d’artisanat : tableaux de bord et reportings'},
+  {k:'d', y:'2022–2023', o:'Alarmy', q:'With over 10 million users, every small test had a story.', fq:'Avec plus de 10 millions d’utilisateurs, chaque petit test racontait une histoire.', to:'alarmy', en:'App Product Data Analyst', fr:'App Product Data Analyst'},
+  {k:'m', y:'2023–2024', o:'Asiance', q:'My first report end to end, from collecting the posts to the last page.', fq:'Mon premier rapport de bout en bout, de la collecte des posts à la dernière page.', to:'asiance', en:'Data and digital strategy for luxury houses, Seoul', fr:'Data et stratégie digitale pour des maisons de luxe, Séoul'},
+  {k:'d', ch:'France', y:'2024', o:'EDHEC Business School', q:'A new country, a new language, and the maths behind the data.', fq:'Un nouveau pays, une nouvelle langue, et les maths derrière la data.', en:'Moved to France. Grande École + MSc Data & AI', fr:'Arrivée en France. Grande École + MSc Data & AI'},
+  {k:'m', y:'2025 – now', o:'Knitflow', q:'An app for crafters, by a crafter.', fq:'Une app pour les artisans, par une artisane.', to:'knitflow', en:'My own knitting app, designed and built by me', fr:'Mon application de tricot, conçue et développée par moi'},
+  {k:'m', y:'2025', o:'Berluti (LVMH)', q:'Behind every client record, there is a person in a store.', fq:'Derrière chaque fiche client, il y a une personne en boutique.', to:'berluti', en:'Client and sales data at a leather-goods house', fr:'Données clients et ventes chez un maroquinier'},
+  {k:'m', y:'2026', o:'Richemont', q:'Auction prices showed me that craftsmanship and story have a value.', fq:'Les prix d’enchères m’ont montré que le savoir-faire et l’histoire ont une valeur.', to:'richemont', en:'Market intelligence for jewellery and watch maisons', fr:'Market intelligence pour des maisons de joaillerie et d’horlogerie'},
+  {k:'m', y:'2026–2027', o:'EDHEC thesis', q:'Teaching a model to count what my hands already know.', fq:'Apprendre à un modèle à compter ce que mes mains savent déjà.', to:'thesis', en:'Counting knitting stitches with computer vision', fr:'Compter les mailles de tricot par vision par ordinateur'},
   {k:'m', y:'From March 2027', fy:'Dès mars 2027', o:'Next', fo:'Prochaine étape', en:'A data analyst role in luxury, in Paris', fr:'Un poste de data analyst dans le luxe, à Paris', nx:true}
 ];
 function journeyHTML(){
   const fr=LANG==='fr', d0=JR.findIndex(r=>r.k!=='c');
-  const IC={c:"<svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M199.37,55.31A101.32,101.32,0,0,0,128,26h-1A102,102,0,0,0,26,128c0,42.09,26.07,77.44,68,92.26A30.21,30.21,0,0,0,104.11,222,30.06,30.06,0,0,0,134,192a18,18,0,0,1,18-18h46.21a29.82,29.82,0,0,0,29.25-23.31A102.71,102.71,0,0,0,230,127.11,101.25,101.25,0,0,0,199.37,55.31ZM215.76,148a17.89,17.89,0,0,1-17.55,14H152a30,30,0,0,0-30,30,18,18,0,0,1-24,17C61,195.86,38,164.85,38,128a90,90,0,0,1,89.07-90H128a90.34,90.34,0,0,1,90,89.22A90.46,90.46,0,0,1,215.76,148ZM138,76a10,10,0,1,1-10-10A10,10,0,0,1,138,76ZM94,100A10,10,0,1,1,84,90,10,10,0,0,1,94,100Zm0,56a10,10,0,1,1-10-10A10,10,0,0,1,94,156Zm88-56a10,10,0,1,1-10-10A10,10,0,0,1,182,100Z\"/></svg>", d:"<svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M224,202H214V40a6,6,0,0,0-6-6H152a6,6,0,0,0-6,6V82H96a6,6,0,0,0-6,6v42H48a6,6,0,0,0-6,6v66H32a6,6,0,0,0,0,12H224a6,6,0,0,0,0-12ZM158,46h44V202H158ZM102,94h44V202H102ZM54,142H90v60H54Z\"/></svg>"};
-  const row=r=>{ const tg=`<span class="tgs">${r.k!=='d'?`<span class="tg c">${IC.c}${fr?'Artisanat et culture':'Craft and culture'}</span>`:''}${r.k!=='c'?`<span class="tg d">${IC.d}Data</span>`:''}</span>`;
-    const t=`${r.ch?`<span class="chl">${fr&&r.fch?r.fch:r.ch}</span>`:''}<small>${fr&&r.fy?r.fy:r.y}</small><b>${fr&&r.fo?r.fo:r.o}</b>${fr?r.fr:r.en}${r.nx?'':tg}`;
+  const IC={c:"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\"/><path d=\"M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z\"/></svg>", d:"<svg viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,202H214V40a6,6,0,0,0-6-6H152a6,6,0,0,0-6,6V82H96a6,6,0,0,0-6,6v42H48a6,6,0,0,0-6,6v66H32a6,6,0,0,0,0,12H224a6,6,0,0,0,0-12ZM158,46h44V202H158ZM102,94h44V202H102ZM54,142H90v60H54Z\"/></svg>"};
+  const tgC=`<span class="tg c" title="${fr?'Artisanat et culture':'Craft and culture'}">${IC.c}</span>`, tgD=`<span class="tg d" title="Data">${IC.d}</span>`;
+  const row=r=>{ const tg=r.nx?'':`<span class="tgs">${r.k!=='d'?tgC:''}${r.k!=='c'?tgD:''}</span>`, qt=fr?r.fq:r.q;
+    const t=`${r.ch?`<span class="chl">${fr&&r.fch?r.fch:r.ch}</span>`:''}<small>${fr&&r.fy?r.fy:r.y}</small><b>${fr&&r.fo?r.fo:r.o}${tg}</b>${fr?r.fr:r.en}${qt?`<q>${qt}</q>`:''}`;
     const bx=r.to?`<button class="bx" data-to="${r.to}">${t}</button>`:`<div class="bx">${t}</div>`;
     return `<li class="jr${r.k!=='d'?' hc':''}${r.k!=='c'?' hd':''}${r.nx?' nx':''}"><span class="g"></span>${bx}</li>`; };
   return `<div class="jpan" role="dialog" aria-modal="true" aria-label="${fr?'Mon parcours':'My journey'}">
     <button class="jx" id="jclose" aria-label="${fr?'Fermer':'Close'}">×</button>
     <h2>${fr?'Mon parcours':'My journey'}</h2>
     <p class="jsub">${fr?'Deux fils traversent mon parcours : l’artisanat et la culture, et la data. L’artisanat et la culture d’abord, dès 2015. La data arrive en 2022. Depuis 2023, presque tout ce que je fais mêle les deux.':'Two threads run through my path: craft and culture, and data. Craft and culture comes first, from 2015. Data joins in 2022. Since 2023, almost everything I do uses both.'}</p>
+    <div class="jkey"><span class="c">${IC.c}${fr?'Artisanat et culture':'Craft and culture'}</span><span class="d">${IC.d}Data</span></div>
     <ol class="jl">${JR.map(row).join('')}</ol></div>`;
 }
 /* at-a-glance: two horizontal lanes over time, one bar per step */
