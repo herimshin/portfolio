@@ -787,7 +787,7 @@ function journeyHTML(){
   return `<div class="jpan" role="dialog" aria-modal="true" aria-label="${fr?'Mon parcours':'My journey'}">
     <button class="jx" id="jclose" aria-label="${fr?'Fermer':'Close'}">×</button>
     <h2>${fr?'Pourquoi le luxe, pourquoi la data':'Why luxury, why data'}</h2>
-    <p class="jsub">${fr?'Mon parcours va et vient entre l’artisanat et la culture, et la data. Le luxe est là où les deux se rencontrent : le savoir-faire et l’histoire passent en premier, et la data les aide à durer.':'My path moves between craft and culture, and data. Luxury is where the two meet: craftsmanship and story come first, and data helps them last.'}</p>
+    <p class="jsub">${fr?'J’ai grandi dans l’artisanat et la culture, puis je me suis construite dans la data. Le luxe est là où les deux se rencontrent : le savoir-faire et l’histoire passent en premier, et la data les aide à durer.':'I grew up in craft and culture, and grew into data. Luxury is where the two meet: craftsmanship and story come first, and data helps them last.'}</p>
     <div class="jkey"><span class="c">${IC.c}${fr?'Artisanat et culture':'Craft and culture'}</span><span class="d">${IC.d}Data</span></div>
     <ol class="jl">${JR.map(row).join('')}</ol></div>`;
 }
