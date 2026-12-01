@@ -84,6 +84,8 @@ html[lang=fr] .cta .btn{padding-left:14px;padding-right:14px}
 .jkey .c,.jr .tg.c{color:var(--accent)}.jkey .d,.jr .tg.d{color:var(--ink)}
 .jr .bx b .tgs{display:inline-flex;gap:7px;margin:0 0 0 9px;vertical-align:-2px}
 .jr .bx q{display:block;margin-top:6px;font-style:italic;color:var(--mute);quotes:none}
+@media (hover:hover){.jr .bx q{max-height:0;opacity:0;margin-top:0;overflow:hidden;transition:max-height .35s ease,opacity .3s ease,margin-top .35s ease}.jr:hover .bx q,.jr .bx:focus-visible q{max-height:5em;opacity:1;margin-top:6px}}
+@media (prefers-reduced-motion:reduce){.jr .bx q{transition:none}}
 .jr .tg.c{color:var(--accent)}.jr .tg.d{color:var(--ink)}
 .jov-ov{margin:6px 0 10px}
 .jov-ov svg{display:block;width:100%;height:auto}
