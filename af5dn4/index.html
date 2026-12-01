@@ -637,6 +637,7 @@ function gridHTML(){
   const fr=LANG==='fr';
   let L=CARDS.filter(k=>FILT==='all'||(META[k.id]&&META[k.id].k.includes(FILT)));
   if(SORT==='date') L=L.slice().sort((a,b)=>(META[b.id]?.d||0)-(META[a.id]?.d||0));
+  else if(FILT==='price'){ const PO=['route','forecast','richemont','asiance']; L=L.slice().sort((a,b)=>(PO.indexOf(a.id)+1||99)-(PO.indexOf(b.id)+1||99)); }
   else if(FILT==='ana'){ const lx=k=>META[k.id]&&META[k.id].k.includes('lux')?1:0; L=L.filter(k=>!lx(k)).concat(L.filter(lx)); }
   return L.map(cardL).map(k=>{const m=META[k.id]||{}; return `<button class="card" data-to="${k.id}"><div class="box"><span class="tag">${k.tag}</span>${k.v()}</div><h3><span>${k.name}</span>${m.y?`<em class="yr">${fr&&m.fy?m.fy:m.y}</em>`:''}</h3><p>${k.sub}</p></button>`}).join('');
 }
