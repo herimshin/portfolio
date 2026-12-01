@@ -107,6 +107,7 @@ button.bx:hover b{color:var(--accent)}
 .ctl{display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;flex-wrap:wrap;margin:10px 0 18px}
 .ctl button{all:unset;cursor:pointer;font-size:14px;color:var(--mute);padding:2px 0;border-bottom:1.5px solid transparent;transition:color .15s}
 .ctl button:hover{color:var(--ink)}
+.ctl .jbtn,.ctl .jbtn:hover{margin:0;color:var(--accent);border-bottom:1.5px dotted currentColor;display:inline-flex;gap:6px}.ctl .jbtn:hover{border-bottom-style:solid}
 .ctl button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--accent)}
 .flt{display:flex;gap:18px;flex-wrap:wrap}
 .srt{display:flex;gap:14px;align-items:baseline}.srt span{font-size:14px;color:#A3A39C}
@@ -568,7 +569,6 @@ function sideHTML(){
     <li>${svg('chat')}${T('lang')}</li>
   </ul>
   <div class="cta"><span class="ci"><a class="mail" href="mailto:${EMAIL}">${EMAIL}</a><a class="li" href="https://www.linkedin.com/in/herimshin" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></span></div>
-  <button class="jbtn" id="jopen">${LANG==='fr'?'Mon parcours en un coup d’œil':'My journey at a glance'} <span aria-hidden="true">→</span></button>
   <p class="cap">${T('toolsCap')}</p>
   <p class="tools">${T('tools')}</p>
 `;
@@ -612,6 +612,7 @@ function homeHTML(){
   const F=[['all',fr?'Tous':'All'],['lux',fr?'Luxe':'Luxury'],['ana','Analytics'],['ml','Machine learning'],['craft',fr?'Artisanat':'Craft']];
   const S=[['rel',fr?'Sélection':'Featured'],['date',fr?'Récents':'Recent']];
   return `<div class="ctl"><div class="flt" role="group" aria-label="${fr?'Filtrer':'Filter'}">${F.map(([v,l])=>`<button data-filt="${v}" aria-pressed="${FILT===v}">${l}</button>`).join('')}</div>
+    <button class="jbtn" id="jopen">${fr?'Mon parcours':'How I got here'} <span aria-hidden="true">→</span></button>
 </div>
   <div class="grid" id="grid">${gridHTML()}</div>`;
 }
