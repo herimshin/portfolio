@@ -65,7 +65,7 @@ html[lang=fr] .cta .btn{padding-left:14px;padding-right:14px}
 .jov.on .jpan{transform:none}
 .jx{all:unset;cursor:pointer;float:right;font-size:26px;line-height:1;color:var(--mute);padding:4px 8px}
 .jpan h2{font-size:28px;font-weight:500;margin:4px 0 10px;color:var(--ink);letter-spacing:-.01em}
-.jsub{font-size:15.5px;line-height:1.55;color:var(--text);margin:0 0 28px;max-width:46ch}
+.jsub{font-size:15.5px;line-height:1.55;color:var(--text);margin:0 0 28px;max-width:none}.jsub span{display:block;text-wrap:balance}.jsub span+span{margin-top:6px}
 .jleg{display:flex;gap:22px;padding:0 0 16px;border-bottom:1px solid var(--line);margin-bottom:8px;position:sticky;top:-40px;background:var(--bg);padding-top:14px;z-index:2}
 .jleg button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:9px;font-size:13.5px;color:var(--mute)}
 .jleg button i{display:block;width:22px;height:2px}
@@ -787,7 +787,7 @@ function journeyHTML(){
   return `<div class="jpan" role="dialog" aria-modal="true" aria-label="${fr?'Mon parcours':'My journey'}">
     <button class="jx" id="jclose" aria-label="${fr?'Fermer':'Close'}">×</button>
     <h2>${fr?'Pourquoi le luxe, pourquoi la data':'Why luxury, why data'}</h2>
-    <p class="jsub">${fr?'J’ai grandi dans l’artisanat et la culture, puis je me suis construite dans la data. Le luxe est là où les deux se rencontrent : le savoir-faire et l’histoire passent en premier, et la data les aide à durer.':'I grew up in craft and culture, and grew into data. Luxury is where the two meet: craftsmanship and story come first, and data helps them last.'}</p>
+    <p class="jsub">${fr?'<span>J’ai grandi dans l’artisanat et la culture.</span><span>La data est arrivée plus tard, par un cours de code obligatoire, et elle est restée parce que j’aime trouver le pourquoi derrière les chiffres.</span><span>Le luxe est là où les deux se rencontrent : le savoir-faire et l’histoire passent en premier, et la data les aide à durer.</span>':'<span>I grew up in craft and culture.</span><span>Data came later, through a mandatory coding class, and stayed because I love finding the why behind the numbers.</span><span>Luxury is where the two meet: craftsmanship and story come first, and data helps them last.</span>'}</p>
     <div class="jkey"><span class="c">${IC.c}${fr?'Artisanat et culture':'Craft and culture'}</span><span class="d">${IC.d}Data</span></div>
     <ol class="jl">${JR.map(row).join('')}</ol></div>`;
 }
