@@ -330,7 +330,7 @@ const CASES = [
 ,{ id:'forecast', yr:'2026', org:'EDHEC Business School', place:'Lille / Paris', when:'Data project', role:'MSc Data & AI', type:'MSc Data Analytics & AI',
    title:'Forecasting six months of daily electricity prices',
    tags:'Forecasting · Regression',
-   q:'Predict the daily electricity price from January to June 2025 from its drivers: gas and CO2 prices, wind, solar, temperature and demand. Graded on RMSE, with a target below 4.65.',
+   q:'A project for the Data Mining course. Predict the daily electricity price from January to June 2025 from its drivers: gas and CO2 prices, wind, solar, temperature and demand. Graded on RMSE, with a target below 4.65.',
    did:['Set up a time-based validation: train on earlier years, test on the same months of 2024 (H1 and H2), never a random split.','Read the residuals: prices moved to a new level in 2022, so I trained from October 2022 only (RMSE 10.1 to 7.1).','Added a squared temperature term for its curved effect and dropped drivers that did not help (4.6).','Compared linear, Ridge, random forest and gradient boosting on both windows. Linear won: trees cannot predict price levels they have never seen.'],
    res:'RMSE of 4.20 on the graded 2025 test, below the 4.65 target.',
    tools:['Python','pandas','scikit-learn','Matplotlib'],
@@ -398,7 +398,7 @@ const FR_CARDS = {
   thesis:{ tag:'Mémoire de master', name:'Mémoire EDHEC en machine learning', sub:'Compter les mailles par vision par ordinateur' },
   berluti:{ tag:'Stage', sub:'Reporting clients et ventes' },
   knitflow:{ tag:'Entrepreneuriat', sub:'Mon application de tricot' },
-  forecast:{ tag:'Projet data', name:'Prévision du prix de l’électricité', sub:'Prévision de prix journaliers, MSc EDHEC' },
+  forecast:{ tag:'Projet data', name:'Prévision du prix de l’électricité', sub:'Data Mining, MSc EDHEC' },
   sncf:{ tag:'Projet data', name:'Le paradoxe de satisfaction SNCF', sub:'Data Visualization, MSc EDHEC' },
   vix:{ tag:'Projet data', name:'Stress de marché et prévision', sub:'Research Methods, MSc EDHEC' },
   alarmy:{ tag:'Start-up tech', sub:'Méthodologie agile' }
@@ -424,7 +424,7 @@ const FR_CASES = {
     tools:['Python','pandas','scikit-learn','PowerPoint'] },
   forecast:{ role:'MSc Data & AI', when:'Projet data',
     title:'Prévoir six mois de prix journaliers de l’électricité',
-    q:'Prévoir le prix journalier de l’électricité de janvier à juin 2025 à partir de ses facteurs : prix du gaz et du CO2, vent, solaire, température et demande. Évalué sur le RMSE, avec un objectif sous 4,65.',
+    q:'Projet du cours de Data Mining. Prévoir le prix journalier de l’électricité de janvier à juin 2025 à partir de ses facteurs : prix du gaz et du CO2, vent, solaire, température et demande. Évalué sur le RMSE, avec un objectif sous 4,65.',
     did:['Une validation temporelle : entraînement sur les années précédentes, test sur les mêmes mois de 2024 (S1 et S2), jamais de découpage aléatoire.',
       'La lecture des résidus : les prix ont changé de niveau en 2022, donc l’entraînement part d’octobre 2022 (RMSE de 10,1 à 7,1).',
       'Un terme de température au carré pour son effet courbe, et le retrait des facteurs inutiles (4,6).',
@@ -531,7 +531,7 @@ const CARDS = [
   { id:'knitflow', tag:'Entrepreneurship', name:'Knitflow', sub:'My own knitting app', v:()=>`<div class="v kfl"><div class="ico"><img src="${A.knitflow}" alt="Knitflow app icon"></div></div>` },
   { id:'thesis', tag:'Master’s thesis', name:'EDHEC machine learning thesis', sub:'Counting stitches with computer vision', v:()=>`<div class="v thp"><img src="${A.t_pair}" alt="Scan to Count concept screens: camera, then a result of 18 stitches"></div>` },
   { id:'sncf', tag:'Data project', name:'SNCF satisfaction paradox', sub:'Data Visualization, EDHEC MSc', v:()=>`<div class="v photo full rmc"><img src="${A.sn_card}" alt="Traveler having breakfast in a TGV INOUI first-class carriage"><i class="shd"></i><img class="ovl" style="width:54%" src="${A.sn_logo}" alt="SNCF"></div>` },
-  { id:'forecast', tag:'Data project', name:'Electricity price forecasting', sub:'Daily price forecast, EDHEC MSc', v:()=>`<div class="v fcv">${fcChart('card')}</div>` },
+  { id:'forecast', tag:'Data project', name:'Electricity price forecasting', sub:'Data Mining, EDHEC MSc', v:()=>`<div class="v fcv">${fcChart('card')}</div>` },
   { id:'vix', tag:'Data project', name:'Market stress and forecasting', sub:'Research Methods, EDHEC MSc', v:()=>`<div class="v fcv">${vxChart('card')}</div>` }
 ];
 const FAVI = { richemont:'rm_icon', berluti:'berluti', asiance:'f_asiance', coloso:'f_coloso', thesis:'f_edhec', forecast:'f_edhec', vix:'f_edhec', sncf:'f_edhec', alarmy:'alarmy', knitflow:'knitflow' };
