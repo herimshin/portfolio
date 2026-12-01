@@ -85,6 +85,7 @@ html[lang=fr] .cta .btn{padding-left:14px;padding-right:14px}
 .jr .bx b .tgs{display:inline-flex;gap:7px;margin:0 0 0 9px;vertical-align:-2px}
 .jr .bx q{display:block;margin-top:6px;font-style:italic;color:var(--mute);quotes:none}
 @media (hover:hover){.jr .bx q{max-height:0;opacity:0;margin-top:0;overflow:hidden;transition:max-height .35s ease,opacity .3s ease,margin-top .35s ease}.jr:hover .bx q,.jr .bx:focus-visible q{max-height:5em;opacity:1;margin-top:6px}}
+.jr .bx q.fi{opacity:0;transform:translateY(6px);transition:opacity .6s ease,transform .6s ease}.jr .bx q.fi.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.jr .bx q{transition:none}}
 .jr .tg.c{color:var(--accent)}.jr .tg.d{color:var(--ink)}
 .jov-ov{margin:6px 0 10px}
@@ -806,7 +807,8 @@ function overviewSVG(){
     <text x="0" y="${yd+4}" font-size="12.5" fill="var(--ink)">Data</text>
     ${bars}</svg></div>`;
 }
-function openJourney(){ const o=document.getElementById('jov'); o.className='jov'; o.innerHTML=journeyHTML(); o.hidden=false; requestAnimationFrame(()=>o.classList.add('on')); document.body.style.overflow='hidden'; document.getElementById('jclose').focus(); }
+function openJourney(){ const o=document.getElementById('jov'); o.className='jov'; o.innerHTML=journeyHTML(); o.hidden=false; requestAnimationFrame(()=>o.classList.add('on')); document.body.style.overflow='hidden'; document.getElementById('jclose').focus(); fadeQ(o); }
+function fadeQ(o){ if(!window.IntersectionObserver||!matchMedia('(hover:none)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches) return; const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{root:o.querySelector('.jpan'),rootMargin:'0px 0px -12% 0px',threshold:0.2}); o.querySelectorAll('.jr .bx q').forEach(q=>{ q.classList.add('fi'); io.observe(q); }); }
 function closeJourney(){ const o=document.getElementById('jov'); if(o.hidden) return; o.classList.remove('on'); document.body.style.overflow=''; setTimeout(()=>{o.hidden=true; const b=document.getElementById('jopen'); b&&b.focus();},250); }
 document.addEventListener('click', async e=>{
   const fb=e.target.closest('[data-filt],[data-sort]'); if(fb){ if(fb.dataset.filt) FILT=fb.dataset.filt; else SORT=fb.dataset.sort; document.querySelectorAll('[data-filt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filt===FILT)); document.querySelectorAll('[data-sort]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sort===SORT)); document.getElementById('grid').innerHTML=gridHTML(); return; }
