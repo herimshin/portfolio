@@ -87,6 +87,11 @@ html[lang=fr] .cta .btn{padding-left:14px;padding-right:14px}
 .jr .tg.c{color:var(--accent)}.jr .tg.d{color:var(--ink)}
 .jov-ov{margin:6px 0 10px}
 .jov-ov svg{display:block;width:100%;height:auto}
+.jmv{display:grid;grid-template-columns:32px 1fr;margin:14px 0 4px}
+.jmv .g{position:relative}
+.jmv .g::before{content:"";position:absolute;left:0;top:8px;width:15px;height:15px;border-radius:50%;background:var(--accent)}
+.jmv .chl{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:6px 0 6px}
+.jmv .mvt{display:block;font-size:15.5px;line-height:1.45;color:var(--ink);font-weight:500;padding-bottom:10px}
 .jr .bx .chl{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#A3A39C;margin:6px 0 6px}
 .jr .bx{all:unset;display:block;box-sizing:border-box;padding:14px 0 14px;font-size:14.5px;line-height:1.45;color:var(--text)}
 button.bx{cursor:pointer}
@@ -751,7 +756,8 @@ const JR = [
   {k:'m', y:'2022', o:'Coloso', q:'My very first internship, where I used the coding I learned at university.', fq:'Mon tout premier stage, où j’ai utilisé le code appris à l’université.', to:'coloso', en:'Digital Marketer intern, then hired full-time', fr:'Stagiaire Digital Marketer, puis embauchée en CDI'},
   {k:'d', y:'2022–2023', o:'Alarmy', q:'At a fast-growing start-up, I learned that the problem matters most. The solution comes after.', fq:'Dans une start-up en forte croissance, j’ai appris que le problème compte le plus. La solution vient après.', to:'alarmy', en:'App Product Data Analyst', fr:'App Product Data Analyst'},
   {k:'m', y:'2023–2024', o:'Asiance', q:'Here I found that luxury is where everything I had learned comes together.', fq:'Ici, j’ai compris que le luxe réunit tout ce que j’avais appris.', to:'asiance', en:'Luxury market intelligence on the Korean market, to win consulting projects', fr:'Market intelligence luxe sur le marché coréen, pour remporter des missions de conseil'},
-  {k:'d', ch:'France', y:'2024', o:'EDHEC Business School', q:'Winters in the north of France are cold and dark, so I learned to knit.', fq:'Les hivers dans le nord de la France sont froids et sombres, alors j’ai appris à tricoter.', en:'Moved to France. Grande École + MSc Data & AI', fr:'Arrivée en France. Grande École + MSc Data & AI'},
+  {mv:true, en:'I came to France to build my career in luxury.', fr:'Je suis venue en France pour construire ma carrière dans le luxe.'},
+  {k:'d', y:'2024', o:'EDHEC Business School', q:'Winters in the north of France are cold and dark, so I learned to knit.', fq:'Les hivers dans le nord de la France sont froids et sombres, alors j’ai appris à tricoter.', en:'Grande École + MSc Data & AI', fr:'Grande École + MSc Data & AI'},
   {k:'m', y:'2025 – now', o:'Knitflow', q:'I built the app I needed myself. Today, over 11,000 crafters follow it.', fq:'J’ai créé moi-même l’app dont j’avais besoin. Aujourd’hui, plus de 11 000 passionnés la suivent.', to:'knitflow', en:'My own knitting app, designed and built by me', fr:'Mon application de tricot, conçue et développée par moi'},
   {k:'m', y:'2025', o:'Berluti (LVMH)', q:'My first job in France, working 100% in French.', fq:'Mon premier poste en France, à 100 % en français.', to:'berluti', en:'Client and sales data at a leather-goods house', fr:'Données clients et ventes chez un maroquinier'},
   {k:'m', y:'2026', o:'Richemont', q:'Where I became sure that my career belongs in luxury.', fq:'Là où j’ai eu la certitude que ma carrière est dans le luxe.', to:'richemont', en:'Market intelligence for jewellery and watch maisons', fr:'Market intelligence pour des maisons de joaillerie et d’horlogerie'},
@@ -762,7 +768,8 @@ function journeyHTML(){
   const fr=LANG==='fr', d0=JR.findIndex(r=>r.k!=='c');
   const IC={c:"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\"/><path d=\"M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z\"/></svg>", d:"<svg viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,202H214V40a6,6,0,0,0-6-6H152a6,6,0,0,0-6,6V82H96a6,6,0,0,0-6,6v42H48a6,6,0,0,0-6,6v66H32a6,6,0,0,0,0,12H224a6,6,0,0,0,0-12ZM158,46h44V202H158ZM102,94h44V202H102ZM54,142H90v60H54Z\"/></svg>"};
   const tgC=`<span class="tg c" title="${fr?'Artisanat et culture':'Craft and culture'}">${IC.c}</span>`, tgD=`<span class="tg d" title="Data">${IC.d}</span>`;
-  const row=r=>{ const tg=r.nx?'':`<span class="tgs">${r.k!=='d'?tgC:''}${r.k!=='c'?tgD:''}</span>`, qt=fr?r.fq:r.q;
+  const row=r=>{ if(r.mv) return `<li class="jmv"><span class="g"></span><div class="bx"><span class="chl">${fr?'Séoul':'Seoul'} → France</span><span class="mvt">${fr?r.fr:r.en}</span></div></li>`;
+    const tg=r.nx?'':`<span class="tgs">${r.k!=='d'?tgC:''}${r.k!=='c'?tgD:''}</span>`, qt=fr?r.fq:r.q;
     const t=`${r.ch?`<span class="chl">${fr&&r.fch?r.fch:r.ch}</span>`:''}<small>${fr&&r.fy?r.fy:r.y}</small><b>${fr&&r.fo?r.fo:r.o}${tg}</b>${fr?r.fr:r.en}${qt?`<q>${qt}</q>`:''}`;
     const bx=r.to?`<button class="bx" data-to="${r.to}">${t}</button>`:`<div class="bx">${t}</div>`;
     return `<li class="jr${r.k!=='d'?' hc':''}${r.k!=='c'?' hd':''}${r.nx?' nx':''}"><span class="g"></span>${bx}</li>`; };
