@@ -107,7 +107,10 @@ button.bx:hover b{color:var(--accent)}
 .ctl{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 24px;flex-wrap:wrap;margin:10px 0 18px}
 .ctl button{all:unset;cursor:pointer;font-size:14px;color:var(--mute);padding:2px 0;border-bottom:1.5px solid transparent;transition:color .15s}
 .ctl button:hover{color:var(--ink)}
-.ctl .jwhy{display:block;border:0;padding:0;color:var(--ink)}.jwhy small{display:block;font-size:12.5px;color:#A3A39C;margin-bottom:1px}.jwhy b{font-weight:500;font-size:19px;letter-spacing:-.005em}.jwhy i{font-style:normal;color:var(--accent);display:inline-block;transition:transform .2s}.jwhy:hover i,.jwhy:focus-visible i{transform:translateX(4px)}.jwhy:hover b{color:var(--accent)}
+.sec strong.kw{font-weight:600;color:var(--accent)}
+.ctl .jwhy{display:inline-flex;align-items:baseline;gap:6px;border:0;padding:0;color:var(--ink)}.jwhy b{font-weight:500;font-size:17px}.jwhy b span{display:inline-block;animation:wv 7s ease-in-out 1.2s infinite both}.jwhy i{font-style:normal;color:var(--accent);display:inline-block;transition:transform .2s}.jwhy:hover i,.jwhy:focus-visible i{transform:translateX(4px)}.jwhy:hover b{color:var(--accent)}
+@keyframes wv{0%,9%,100%{transform:none}4.5%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.jwhy b span{animation:none}}
 .ctl .jbtn,.ctl .jbtn:hover{margin:0;color:var(--accent);border-bottom:1.5px dotted currentColor;display:inline-flex;gap:6px}.ctl .jbtn:hover{border-bottom-style:solid}
 .ctl button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--accent)}
 .flt{display:flex;gap:18px;flex-wrap:wrap}
@@ -590,7 +593,7 @@ function homeHTML(){
   const fr=LANG==='fr';
   const F=[['all',fr?'Tous':'All'],['lux',fr?'Luxe':'Luxury'],['ana','Analytics'],['ml','Machine learning'],['craft',fr?'Artisanat':'Craft']];
   const S=[['rel',fr?'Sélection':'Featured'],['date',fr?'Récents':'Recent']];
-  return `<div class="ctl"><button class="jwhy" id="jopen"><small>${fr?'Lecture d’une minute':'1-minute read'}</small><b>${fr?'Pourquoi le luxe, pourquoi la data ?':'Why luxury, why data?'} <i aria-hidden="true">→</i></b></button><div class="flt" role="group" aria-label="${fr?'Filtrer':'Filter'}">${F.map(([v,l])=>`<button data-filt="${v}" aria-pressed="${FILT===v}">${l}</button>`).join('')}</div>
+  return `<div class="ctl"><button class="jwhy" id="jopen" aria-label="${fr?'Pourquoi le luxe, pourquoi la data ?':'Why luxury, why data?'}"><b aria-hidden="true">${[...(fr?'Pourquoi le luxe, pourquoi la data ?':'Why luxury, why data?')].map((ch,k)=>`<span style="animation-delay:${(k*0.035).toFixed(3)}s">${ch===' '?'&nbsp;':ch}</span>`).join('')}</b> <i aria-hidden="true">→</i></button><div class="flt" role="group" aria-label="${fr?'Filtrer':'Filter'}">${F.map(([v,l])=>`<button data-filt="${v}" aria-pressed="${FILT===v}">${l}</button>`).join('')}</div>
 </div>
   <div class="grid" id="grid">${gridHTML()}</div>`;
 }
@@ -726,8 +729,11 @@ function figFor(id){
   if(k) return `<div class="cbox">${k.v()}</div>`;
   return `<div class="cbox"><div class="v paper logo" style="height:56%"><img src="${A.f_coloso}" alt="Coloso logo" style="width:56%"></div></div>`;
 }
+const KW={"richemont": {"en": ["travel-retail report", "competitor price dashboards", "Python", "from one week to one day", "“excellent”"], "fr": ["travel retail", "dashboards de prix concurrents", "Python", "d’une semaine à une journée", "« excellente maîtrise »"]}, "berluti": {"en": ["Monthly and quarterly client and sales reports", "top management", "Ad-hoc", "CRM client data", "Europe, the US and APAC"], "fr": ["rapports mensuels et trimestriels clients et ventes", "analyses ad hoc", "données clients CRM", "l’Europe, les États-Unis et l’APAC"]}, "alarmy": {"en": ["A/B tests", "SQL on 100M+ rows", "product KPIs", "agile"], "fr": ["tests A/B", "SQL sur plus de 100 millions de lignes", "KPI produit", "agile"]}, "coloso": {"en": ["dashboards and reports", "cohort analyses in SQL and GA4", "90% year on year", "hooked on data"], "fr": ["dashboards et des rapports", "analyses de cohortes en SQL et GA4", "90 % sur un an", "la donnée m’a passionnée"]}, "asiance": {"en": ["Annual CRM report", "Cartier", "Business-impact analyses", "competitive benchmarks", "end to end"], "fr": ["rapport CRM annuel", "Cartier", "analyses d’impact business", "benchmarks concurrentiels", "de bout en bout"]}, "knitflow": {"en": ["paying subscribers", "Amplitude", "10,000 followers in about four weeks", "App of the Day in 151 countries"], "fr": ["abonnés payants", "Amplitude", "10 000 abonnés en environ quatre semaines", "« App du jour » dans 151 pays"]}, "thesis": {"en": ["pipeline", "computer-vision model", "Knitflow feature"], "fr": ["pipeline de collecte", "modèle de vision par ordinateur", "fonctionnalité de Knitflow"]}, "forecast": {"en": ["time-based validation", "Read the residuals", "Linear won", "RMSE of 4.20"], "fr": ["validation temporelle", "lecture des résidus", "Le linéaire l’emporte", "RMSE de 4,20"]}, "sncf": {"en": ["Tableau data model", "reliability rate", "R² 0.47 vs 0.36", "period switch", "five priority lines"], "fr": ["modèle de données Tableau", "taux de fiabilité", "R² 0,47 contre 0,36", "sélecteur de période", "cinq lignes prioritaires"]}, "vix": {"en": ["significance test", "115 fake regimes", "p = 0.85", "Coordinated the team review", "Neither hypothesis held"], "fr": ["test de significativité", "115 faux régimes", "p = 0,85", "coordination de la relecture", "Aucune des deux hypothèses"]}};
+function hlMaker(id){ const left=((KW[id]||{})[LANG]||[]).slice(); return s=>{ let h=esc(s); for(let k=0;k<left.length;k++){ const w=left[k]; if(!w) continue; const re=new RegExp(esc(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/ /g,'[ \u00a0]')); if(re.test(h)){ h=h.replace(re,m=>`<strong class="kw">${m}</strong>`); left[k]=null; } } return h; }; }
 function caseHTML(id){
   const i = CASES.findIndex(c=>c.id===id), c = caseL(CASES[i]);
+  const hl = hlMaker(id);
   const prev = CASES[(i-1+CASES.length)%CASES.length], next = CASES[(i+1)%CASES.length];
   return `<button class="back" data-go="home">${T('back')}</button>
   <div class="chead"><i class="${c.id==='berluti'?'lg dk':c.id==='knitflow'?'lg kf':''}"><img src="${A[FAVI[c.id]]}" alt=""></i><span><b>${esc(c.org)}</b>${esc(c.role)} · ${esc(c.when)} · ${esc(c.place)}</span></div>
@@ -735,8 +741,8 @@ function caseHTML(id){
   ${figFor(c.id)}
   ${TEAM[LANG][c.id]?`<div class="sec"><h4>${T('team')}</h4><p>${esc(TEAM[LANG][c.id])}</p></div>`:''}
   <div class="sec"><h4>${T('q')}</h4><p>${esc(c.q)}</p></div>
-  <div class="sec"><h4>${T('did')}</h4><ul>${c.did.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>
-  <div class="sec"><h4>${T('res')}</h4><div><p>${esc(c.res)}</p>${c.note?`<p class="note">${esc(c.note)}</p>`:''}</div></div>
+  <div class="sec"><h4>${T('did')}</h4><ul>${c.did.map(d=>`<li>${hl(d)}</li>`).join('')}</ul></div>
+  <div class="sec"><h4>${T('res')}</h4><div><p>${hl(c.res)}</p>${c.note?`<p class="note">${esc(c.note)}</p>`:''}</div></div>
   <div class="sec"><h4>${T('tl')}</h4><p>${c.tools.map(esc).join(', ')}</p></div>
   <div class="pn"><button data-to="${prev.id}">← ${esc(short(prev))}</button><button data-to="${next.id}">${esc(short(next))} →</button></div>`;
 }
