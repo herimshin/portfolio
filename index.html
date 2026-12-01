@@ -70,16 +70,16 @@ html[lang=fr] .cta .btn{padding-left:14px;padding-right:14px}
 .jleg button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:9px;font-size:13.5px;color:var(--mute)}
 .jleg button i{display:block;width:22px;height:2px}
 .jleg button[aria-pressed=true]{color:var(--ink)}
-.jl{list-style:none;margin:0;padding:0}
+.jl{list-style:none;margin:0;padding:0;position:relative}
+.jsvg{position:absolute;left:0;top:0;width:60px;overflow:visible;pointer-events:none}
+.jsvg path{fill:none;stroke-width:2;stroke-linecap:round;transition:opacity .2s}
+.jsvg .pc{stroke:var(--accent)}.jsvg .pd{stroke:var(--ink)}
+.jsvg circle{transition:opacity .35s,transform .35s;transform-box:fill-box;transform-origin:center}
+.jsvg circle.off{opacity:0;transform:scale(.4)}
 .jr{position:relative;display:grid;grid-template-columns:60px 1fr;padding:0}
-.jr .g{position:relative;align-self:stretch}
-.jr .g .ln{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px}
-.jr .g .c{left:12px;background:var(--accent)}.jr .g .d{left:38px;background:var(--ink)}
-.jr .g .d.st{top:25px}
-.jr:first-child .g .c{top:25px}.jr:last-child .g .ln{bottom:auto;height:25px}
-.jr .g .dt{position:absolute;top:20px;width:10px;height:10px;border-radius:50%;margin-left:-5px}
-.jr .g .dt.c{left:12px;background:var(--accent)}.jr .g .dt.d{left:38px;background:var(--ink)}
-.jr .g .br{position:absolute;top:24px;left:12px;width:26px;height:2px;background:linear-gradient(90deg,var(--accent),var(--ink))}
+.jr .g{position:relative}
+.jch{list-style:none;padding:26px 0 2px 60px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#A3A39C}
+.jch:first-child{padding-top:10px}
 .jr .bx{all:unset;display:block;box-sizing:border-box;padding:14px 0 14px;font-size:14.5px;line-height:1.45;color:var(--text)}
 button.bx{cursor:pointer}
 button.bx:hover b{color:var(--accent)}
@@ -88,6 +88,7 @@ button.bx:hover b{color:var(--accent)}
 .jr.nx .bx b{color:var(--accent)}
 .jr{transition:opacity .2s}
 .jov.f-c .jr:not(.hc),.jov.f-d .jr:not(.hd){opacity:.28}
+.jov.f-c .jsvg .pd,.jov.f-d .jsvg .pc{opacity:.2}
 @media (max-width:640px){.jpan{padding:24px 16px 40px}.jleg{top:-24px}.jr .bx{font-size:14px}}
 .ctl{display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;flex-wrap:wrap;margin:0 0 28px}
 .ctl button{all:unset;cursor:pointer;font-size:14px;color:var(--mute);padding:2px 0;border-bottom:1.5px solid transparent;transition:color .15s}
@@ -569,7 +570,7 @@ function gridHTML(){
 function homeHTML(){
   const fr=LANG==='fr';
   const F=[['all',fr?'Tous':'All'],['lux',fr?'Luxe':'Luxury'],['ana','Analytics'],['ml','Machine learning'],['craft',fr?'Artisanat':'Craft']];
-  const S=[['rel',fr?'Pertinence':'Relevance'],['date','Date']];
+  const S=[['rel',fr?'Sélection':'Featured'],['date',fr?'Récents':'Recent']];
   return `<div class="ctl"><div class="flt" role="group" aria-label="${fr?'Filtrer':'Filter'}">${F.map(([v,l])=>`<button data-filt="${v}" aria-pressed="${FILT===v}">${l}</button>`).join('')}</div>
     <div class="srt" role="group" aria-label="${fr?'Trier':'Sort'}"><span>${fr?'Trier :':'Sort:'}</span>${S.map(([v,l])=>`<button data-sort="${v}" aria-pressed="${SORT===v}">${l}</button>`).join('')}</div></div>
   <div class="grid" id="grid">${gridHTML()}</div>`;
@@ -736,12 +737,12 @@ document.getElementById('side').innerHTML = sideHTML();
 
 /* journey: two threads, craft & culture vs data, meeting in luxury */
 const JR = [
-  {k:'c', y:'2015–2018', o:'Anyang Arts High School', en:'Creative writing', fr:'Création littéraire'},
+  {k:'c', ch:'Seoul', fch:'Séoul', y:'2015–2018', o:'Anyang Arts High School', en:'Creative writing', fr:'Création littéraire'},
   {k:'c', y:'2019–2023', o:'Sejong University', en:'Cultural Industry Management and Education', fr:'Management des industries culturelles et sciences de l’éducation'},
   {k:'m', y:'2022', o:'Coloso', to:'coloso', en:'Digital Marketer at an online school for art and craft classes: dashboards and reports', fr:'Digital Marketer dans une école en ligne de cours d’art et d’artisanat : tableaux de bord et reportings'},
   {k:'d', y:'2022–2023', o:'Alarmy', to:'alarmy', en:'App Product Data Analyst', fr:'App Product Data Analyst'},
   {k:'m', y:'2023–2024', o:'Asiance', to:'asiance', en:'Data and digital strategy for luxury houses, Seoul', fr:'Data et stratégie digitale pour des maisons de luxe, Séoul'},
-  {k:'d', y:'2024', o:'EDHEC Business School', en:'Moved to France. Grande École + MSc Data & AI', fr:'Arrivée en France. Grande École + MSc Data & AI'},
+  {k:'d', ch:'France', y:'2024', o:'EDHEC Business School', en:'Moved to France. Grande École + MSc Data & AI', fr:'Arrivée en France. Grande École + MSc Data & AI'},
   {k:'m', y:'2025 – now', o:'Knitflow', to:'knitflow', en:'My own knitting app, designed and built by me', fr:'Mon application de tricot, conçue et développée par moi'},
   {k:'m', y:'2025', o:'Berluti (LVMH)', to:'berluti', en:'Client and sales data at a leather-goods house', fr:'Données clients et ventes chez un maroquinier'},
   {k:'m', y:'2026', o:'Richemont', to:'richemont', en:'Market intelligence for jewellery and watch maisons', fr:'Market intelligence pour des maisons de joaillerie et d’horlogerie'},
@@ -749,20 +750,44 @@ const JR = [
   {k:'m', y:'From March 2027', fy:'Dès mars 2027', o:'Next', fo:'Prochaine étape', en:'A data analyst role in luxury, in Paris', fr:'Un poste de data analyst dans le luxe, à Paris', nx:true}
 ];
 function journeyHTML(){
-  const fr=LANG==='fr', d0=JR.findIndex(r=>r.k!=='c');
-  const row=(r,i)=>{ const t=`<small>${fr&&r.fy?r.fy:r.y}</small><b>${fr&&r.fo?r.fo:r.o}</b>${fr?r.fr:r.en}`;
+  const fr=LANG==='fr';
+  const row=r=>{ const t=`<small>${fr&&r.fy?r.fy:r.y}</small><b>${fr&&r.fo?r.fo:r.o}</b>${fr?r.fr:r.en}`;
     const bx=r.to?`<button class="bx" data-to="${r.to}">${t}</button>`:`<div class="bx">${t}</div>`;
-    const hc=r.k!=='d', hd=r.k!=='c';
-    const g=`<span class="g"><i class="ln c"></i>${i>=d0?`<i class="ln d${i===d0?' st':''}"></i>`:''}${r.k==='m'?'<i class="br"></i>':''}${hc?'<i class="dt c"></i>':''}${hd?'<i class="dt d"></i>':''}</span>`;
-    return `<li class="jr${hc?' hc':''}${hd?' hd':''}${r.nx?' nx':''}">${g}${bx}</li>`; };
+    return (r.ch?`<li class="jch">${fr&&r.fch?r.fch:r.ch}</li>`:'')+`<li class="jr${r.k!=='d'?' hc':''}${r.k!=='c'?' hd':''}${r.nx?' nx':''}" data-k="${r.k}"><span class="g"></span>${bx}</li>`; };
   return `<div class="jpan" role="dialog" aria-modal="true" aria-label="${fr?'Mon parcours':'My journey'}">
     <button class="jx" id="jclose" aria-label="${fr?'Fermer':'Close'}">×</button>
     <h2>${fr?'Mon parcours':'My journey'}</h2>
-    <p class="jsub">${fr?'Deux fils traversent mon parcours : l’artisanat et la culture, et la data. Le premier commence par l’écriture, le second en 2022. Depuis, presque tout ce que je fais les relie.':'Two threads run through my path: craft and culture, and data. The first starts with writing, the second in 2022. Since then, almost everything I do joins the two.'}</p>
+    <p class="jsub">${fr?'Deux fils traversent mon parcours : l’artisanat et la culture, et la data. Le premier commence par l’écriture, le second en 2022. Depuis, ils se croisent à chaque étape, comme deux fils tricotés ensemble.':'Two threads run through my path: craft and culture, and data. The first starts with writing, the second in 2022. Since then they cross at almost every step, like two yarns knitted together.'}</p>
     <div class="jleg"><button data-jf="c" aria-pressed="false"><i style="background:var(--accent)"></i>${fr?'Artisanat et culture':'Craft and culture'}</button><button data-jf="d" aria-pressed="false"><i style="background:var(--ink)"></i>Data</button></div>
-    <ol class="jl">${JR.map(row).join('')}</ol></div>`;
+    <ol class="jl"><svg class="jsvg" aria-hidden="true"></svg>${JR.map(row).join('')}</ol></div>`;
 }
-function openJourney(){ const o=document.getElementById('jov'); o.className='jov'; o.innerHTML=journeyHTML(); o.hidden=false; requestAnimationFrame(()=>o.classList.add('on')); document.body.style.overflow='hidden'; document.getElementById('jclose').focus(); }
+/* draw the two threads: they stay in their lane, and cross (swap lanes) at every step that uses both */
+function drawThreads(){
+  const ol=document.querySelector('#jov .jl'); if(!ol) return; const sv=ol.querySelector('.jsvg');
+  const rows=[...ol.querySelectorAll('.jr')], H=ol.offsetHeight, L=12, R=40, M=26;
+  const pts={c:[],d:[]}; let cSide=L, dSide=R, dOn=false, nodes='';
+  rows.forEach(li=>{ const k=li.dataset.k, y=li.offsetTop+24;
+    if(k!=='c'&&!dOn){ dOn=true; pts.d.push([dSide,y-34]); }
+    if(k==='m'){ pts.c.push([M,y,cSide]); pts.d.push([M,y,dSide]); nodes+=`<circle cx="${M}" cy="${y}" r="5.5" fill="var(--bg)" stroke="var(--accent)" stroke-width="2" data-y="${y}"/>`; [cSide,dSide]=[dSide,cSide]; pts.c[pts.c.length-1][3]=cSide; pts.d[pts.d.length-1][3]=dSide; }
+    else if(k==='c'){ pts.c.push([cSide,y]); if(dOn) pts.d.push([dSide,y]); nodes+=`<circle cx="${cSide}" cy="${y}" r="5" fill="var(--accent)" data-y="${y}"/>`; }
+    else { pts.d.push([dSide,y]); pts.c.push([cSide,y]); nodes+=`<circle cx="${dSide}" cy="${y}" r="5" fill="var(--ink)" data-y="${y}"/>`; }
+  });
+  const end=rows.length?rows[rows.length-1].offsetTop+24:0;
+  /* between two points the thread swings through its own lane, so two crossings in a row make a stitch-shaped loop */
+  const path=P=>{ const Q=[]; P.forEach((p,i)=>{ if(i){ const q=P[i-1], lane=p.length>2?p[2]:p[0]; if(q[0]===M&&p[0]===M) Q.push([q.length>3?q[3]:lane,(q[1]+p[1])/2]); } Q.push(p); });
+    return Q.map((p,i)=>{ if(!i) return `M${p[0]} ${p[1]}`; const q=Q[i-1], dy=p[1]-q[1]; return `C${q[0]} ${q[1]+dy*.5} ${p[0]} ${p[1]-dy*.5} ${p[0]} ${p[1]}`; }).join(''); };
+  sv.setAttribute('height',H); sv.setAttribute('viewBox',`0 0 60 ${H}`);
+  sv.innerHTML=`<path class="pc" d="${path(pts.c)}"/><path class="pd" d="${path(pts.d)}"/>${nodes}`;
+  sv.querySelectorAll('path').forEach(p=>{ const l=p.getTotalLength(); p.style.strokeDasharray=l; p.dataset.l=l; });
+  revealThreads();
+}
+function revealThreads(){
+  const pan=document.querySelector('#jov .jpan'), ol=pan&&pan.querySelector('.jl'); if(!ol) return;
+  const lim=(pan.scrollTop+pan.clientHeight>=pan.scrollHeight-4)?1e9:pan.scrollTop+pan.clientHeight*.8-ol.offsetTop;
+  ol.querySelectorAll('.jsvg path').forEach(p=>{ const l=+p.dataset.l; let lo=0,hi=l; for(let i=0;i<18;i++){ const m=(lo+hi)/2; if(p.getPointAtLength(m).y<lim) lo=m; else hi=m; } p.style.strokeDashoffset=l-lo; });
+  ol.querySelectorAll('.jsvg circle').forEach(c=>c.classList.toggle('off',+c.dataset.y>lim));
+}
+function openJourney(){ const o=document.getElementById('jov'); o.className='jov'; o.innerHTML=journeyHTML(); o.hidden=false; requestAnimationFrame(()=>{o.classList.add('on'); drawThreads();}); o.querySelector('.jpan').addEventListener('scroll',revealThreads,{passive:true}); document.body.style.overflow='hidden'; document.getElementById('jclose').focus(); }
 function closeJourney(){ const o=document.getElementById('jov'); if(o.hidden) return; o.classList.remove('on'); document.body.style.overflow=''; setTimeout(()=>{o.hidden=true; const b=document.getElementById('jopen'); b&&b.focus();},250); }
 document.addEventListener('click', async e=>{
   const fb=e.target.closest('[data-filt],[data-sort]'); if(fb){ if(fb.dataset.filt) FILT=fb.dataset.filt; else SORT=fb.dataset.sort; document.querySelectorAll('[data-filt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filt===FILT)); document.querySelectorAll('[data-sort]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sort===SORT)); document.getElementById('grid').innerHTML=gridHTML(); return; }
