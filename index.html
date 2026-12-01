@@ -108,7 +108,7 @@ button.bx:hover b{color:var(--accent)}
 .ctl button{all:unset;cursor:pointer;font-size:14px;color:var(--mute);padding:2px 0;border-bottom:1.5px solid transparent;transition:color .15s}
 .ctl button:hover{color:var(--ink)}
 .sec strong.kw{font-weight:600;color:var(--accent)}
-.ctl .jwhy{display:inline-flex;align-items:baseline;gap:6px;border:0;padding:0;color:var(--ink)}.jwhy b{font-weight:500;font-size:17px}.jwhy b span{display:inline-block;animation:wv 7s ease-in-out 1.2s infinite both}.jwhy i{font-style:normal;color:var(--accent);display:inline-block;transition:transform .2s}.jwhy:hover i,.jwhy:focus-visible i{transform:translateX(4px)}.jwhy:hover b{color:var(--accent)}
+.ctl .jwhy{display:inline-flex;align-items:center;gap:5px;border:0;padding:0;color:var(--ink)}.jwhy b{font-weight:500;font-size:17px}.jwhy b span{display:inline-block;animation:wv 7s ease-in-out 1.2s infinite both}.jwhy i{font-style:normal;color:var(--accent);display:inline-block;transition:transform .2s}.jwhy i svg{display:block}.jwhy:hover i,.jwhy:focus-visible i{transform:translate(2px,-2px)}.jwhy:hover b{color:var(--accent)}
 @keyframes wv{0%,9%,100%{transform:none}4.5%{transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){.jwhy b span{animation:none}}
 .ctl .jbtn,.ctl .jbtn:hover{margin:0;color:var(--accent);border-bottom:1.5px dotted currentColor;display:inline-flex;gap:6px}.ctl .jbtn:hover{border-bottom-style:solid}
@@ -593,7 +593,7 @@ function homeHTML(){
   const fr=LANG==='fr';
   const F=[['all',fr?'Tous':'All'],['lux',fr?'Luxe':'Luxury'],['ana','Analytics'],['ml','Machine learning'],['craft',fr?'Artisanat':'Craft']];
   const S=[['rel',fr?'Sélection':'Featured'],['date',fr?'Récents':'Recent']];
-  return `<div class="ctl"><button class="jwhy" id="jopen" aria-label="${fr?'Pourquoi le luxe, pourquoi la data ?':'Why luxury, why data?'}"><b aria-hidden="true">${[...(fr?'Pourquoi le luxe, pourquoi la data ?':'Why luxury, why data?')].map((ch,k)=>`<span style="animation-delay:${(k*0.035).toFixed(3)}s">${ch===' '?'&nbsp;':ch}</span>`).join('')}</b> <i aria-hidden="true">→</i></button><div class="flt" role="group" aria-label="${fr?'Filtrer':'Filter'}">${F.map(([v,l])=>`<button data-filt="${v}" aria-pressed="${FILT===v}">${l}</button>`).join('')}</div>
+  return `<div class="ctl"><button class="jwhy" id="jopen" aria-label="${fr?'Pourquoi le luxe, pourquoi la data ?':'Why luxury, why data?'}"><b aria-hidden="true">${[...(fr?'Pourquoi le luxe, pourquoi la data ?':'Why luxury, why data?')].map((ch,k)=>`<span style="animation-delay:${(k*0.035).toFixed(3)}s">${ch===' '?'&nbsp;':ch}</span>`).join('')}</b><i aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></i></button><div class="flt" role="group" aria-label="${fr?'Filtrer':'Filter'}">${F.map(([v,l])=>`<button data-filt="${v}" aria-pressed="${FILT===v}">${l}</button>`).join('')}</div>
 </div>
   <div class="grid" id="grid">${gridHTML()}</div>`;
 }
