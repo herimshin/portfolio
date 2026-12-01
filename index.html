@@ -612,7 +612,7 @@ function homeHTML(){
   const F=[['all',fr?'Tous':'All'],['lux',fr?'Luxe':'Luxury'],['ana','Analytics'],['ml','Machine learning'],['craft',fr?'Artisanat':'Craft']];
   const S=[['rel',fr?'Sélection':'Featured'],['date',fr?'Récents':'Recent']];
   return `<div class="ctl"><div class="flt" role="group" aria-label="${fr?'Filtrer':'Filter'}">${F.map(([v,l])=>`<button data-filt="${v}" aria-pressed="${FILT===v}">${l}</button>`).join('')}</div>
-    <div class="srt" role="group" aria-label="${fr?'Trier':'Sort'}"><span>${fr?'Trier :':'Sort:'}</span>${S.map(([v,l])=>`<button data-sort="${v}" aria-pressed="${SORT===v}">${l}</button>`).join('')}</div></div>
+</div>
   <div class="grid" id="grid">${gridHTML()}</div>`;
 }
 function fcSeries(){ if(fcSeries.c) return fcSeries.c; const D=A.fcdata, t=d=>Date.parse(d)/864e5;
