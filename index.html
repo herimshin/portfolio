@@ -104,9 +104,10 @@ button.bx:hover b{color:var(--accent)}
 .jov.f-c .jr:not(.hc),.jov.f-d .jr:not(.hd){opacity:.28}
 .jov.f-c .ov-d,.jov.f-d .ov-c{opacity:.2}
 @media (max-width:640px){.jpan{padding:24px 16px 40px}.jleg{top:-24px}.jr .bx{font-size:14px}}
-.ctl{display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;flex-wrap:wrap;margin:10px 0 18px}
+.ctl{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 24px;flex-wrap:wrap;margin:10px 0 18px}
 .ctl button{all:unset;cursor:pointer;font-size:14px;color:var(--mute);padding:2px 0;border-bottom:1.5px solid transparent;transition:color .15s}
 .ctl button:hover{color:var(--ink)}
+.ctl .jwhy{display:block;border:0;padding:0;color:var(--ink)}.jwhy small{display:block;font-size:12.5px;color:#A3A39C;margin-bottom:1px}.jwhy b{font-weight:500;font-size:19px;letter-spacing:-.005em}.jwhy i{font-style:normal;color:var(--accent);display:inline-block;transition:transform .2s}.jwhy:hover i,.jwhy:focus-visible i{transform:translateX(4px)}.jwhy:hover b{color:var(--accent)}
 .ctl .jbtn,.ctl .jbtn:hover{margin:0;color:var(--accent);border-bottom:1.5px dotted currentColor;display:inline-flex;gap:6px}.ctl .jbtn:hover{border-bottom-style:solid}
 .ctl button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--accent)}
 .flt{display:flex;gap:18px;flex-wrap:wrap}
@@ -589,7 +590,7 @@ function homeHTML(){
   const fr=LANG==='fr';
   const F=[['all',fr?'Tous':'All'],['lux',fr?'Luxe':'Luxury'],['ana','Analytics'],['ml','Machine learning'],['craft',fr?'Artisanat':'Craft']];
   const S=[['rel',fr?'Sélection':'Featured'],['date',fr?'Récents':'Recent']];
-  return `<div class="ctl"><button class="jbtn" id="jopen">${fr?'Pourquoi le luxe, pourquoi la data':'Why luxury, why data'} <span aria-hidden="true">→</span></button><div class="flt" role="group" aria-label="${fr?'Filtrer':'Filter'}">${F.map(([v,l])=>`<button data-filt="${v}" aria-pressed="${FILT===v}">${l}</button>`).join('')}</div>
+  return `<div class="ctl"><button class="jwhy" id="jopen"><small>${fr?'Lecture d’une minute':'1-minute read'}</small><b>${fr?'Pourquoi le luxe, pourquoi la data ?':'Why luxury, why data?'} <i aria-hidden="true">→</i></b></button><div class="flt" role="group" aria-label="${fr?'Filtrer':'Filter'}">${F.map(([v,l])=>`<button data-filt="${v}" aria-pressed="${FILT===v}">${l}</button>`).join('')}</div>
 </div>
   <div class="grid" id="grid">${gridHTML()}</div>`;
 }
