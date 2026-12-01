@@ -54,6 +54,7 @@ html[lang=fr] .cta .btn{padding-left:14px;padding-right:14px}
 .card{display:flex;flex-direction:column;justify-content:flex-start;width:100%;align-self:start}
 .box{position:relative;aspect-ratio:1/1.1;background:var(--card);border-radius:14px;display:grid;place-items:center;overflow:hidden;transition:background .2s}
 .card:hover .box{background:#E5E5E1}
+.me small.av{display:flex;align-items:center;gap:7px;white-space:nowrap}.avd{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
 .tag{position:absolute;left:18px;top:16px;font-size:14.5px;color:var(--mute);z-index:1}
 .box:has(.v.photo.full) .tag{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35)}
 .card h3{margin:16px 0 2px;font-size:17px;font-weight:500;color:var(--ink)}
@@ -477,17 +478,16 @@ const CARDS = [
 const FAVI = { richemont:'rm_icon', berluti:'berluti', asiance:'f_asiance', coloso:'f_coloso', thesis:'f_edhec', forecast:'f_edhec', vix:'f_edhec', sncf:'f_edhec', alarmy:'alarmy', knitflow:'knitflow' };
 
 function sideHTML(){
-  return `<div class="me"><img src="${A.photo}" alt="Portrait of Hérim Shin"><div><b>Hérim Shin</b><small>${T('role')}</small></div><div class="lng"><button data-lang="en" class="${LANG==='en'?'on':''}">EN</button><button data-lang="fr" class="${LANG==='fr'?'on':''}">FR</button></div></div>
+  return `<div class="me"><img src="${A.photo}" alt="Portrait of Hérim Shin"><div><b>Hérim Shin</b><small class="av"><i class="avd"></i>${T('avail')}</small></div><div class="lng"><button data-lang="en" class="${LANG==='en'?'on':''}">EN</button><button data-lang="fr" class="${LANG==='fr'?'on':''}">FR</button></div></div>
   <p class="intro">${T('intro')}</p>
   <ul class="facts">
     <li>${svg('pin')}${T('loc')}</li>
-    <li><span class="dot"></span>${T('avail')}</li>
     <li style="white-space:nowrap">${svg('cap')}${T('edu')}</li>
     <li>${svg('chat')}${T('lang')}</li>
   </ul>
   <p class="cap">${T('toolsCap')}</p>
   <p class="tools">${T('tools')}</p>
-  <div class="cta"><button class="btn" id="mailb">${T('touch')}</button><span class="ci"><a class="mail" href="mailto:${EMAIL}">${EMAIL}</a><a class="li" href="https://www.linkedin.com/in/herimshin" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></span></div>`;
+  <div class="cta"><span class="ci"><a class="mail" href="mailto:${EMAIL}">${EMAIL}</a><a class="li" href="https://www.linkedin.com/in/herimshin" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></span></div>`;
 }
 const TL = [
   {to:null, en:['From Mar 2027','Next','A data analyst role in Paris'], fr:['Dès mars 2027','Prochaine étape','Un poste de data analyst à Paris'], next:true},
