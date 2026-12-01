@@ -66,36 +66,29 @@ html[lang=fr] .cta .btn{padding-left:14px;padding-right:14px}
 .jx{all:unset;cursor:pointer;float:right;font-size:26px;line-height:1;color:var(--mute);padding:4px 8px}
 .jpan h2{font-size:28px;font-weight:500;margin:4px 0 10px;color:var(--ink);letter-spacing:-.01em}
 .jsub{font-size:15.5px;line-height:1.55;color:var(--text);margin:0 0 28px;max-width:46ch}
-.jhd{display:grid;grid-template-columns:1fr 56px 1fr;position:sticky;top:-40px;background:var(--bg);padding:14px 0 12px;z-index:2;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line)}
-.jhd span:first-child{text-align:right}
-.jhd i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 7px;vertical-align:0}
-.jl{list-style:none;margin:0;padding:8px 0 0;position:relative}
-.jl::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--accent)}
-.jl.two::before{width:12px;margin-left:-6px;background:linear-gradient(90deg,#C99AA3 0 2px,transparent 2px 10px,#2E2E2E 10px 12px)}
-.jl.two .jr.c .dt{transform:translateX(-5px)}.jl.two .jr.d .dt{transform:translateX(5px)}
-.jl.one{padding-top:0}
-.jr{display:grid;grid-template-columns:1fr 56px 1fr;align-items:start;padding:14px 0;position:relative}
-.jr .dt{grid-column:2;justify-self:center;width:12px;height:12px;border-radius:50%;margin-top:4px;position:relative;z-index:1;box-shadow:0 0 0 4px var(--bg)}
-.jr .bx{all:unset;display:block;box-sizing:border-box;font-size:14.5px;line-height:1.45;color:var(--text)}
+.jleg{display:flex;gap:22px;padding:0 0 16px;border-bottom:1px solid var(--line);margin-bottom:8px;position:sticky;top:-40px;background:var(--bg);padding-top:14px;z-index:2}
+.jleg button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:9px;font-size:13.5px;color:var(--mute)}
+.jleg button i{display:block;width:22px;height:2px}
+.jleg button[aria-pressed=true]{color:var(--ink)}
+.jl{list-style:none;margin:0;padding:0}
+.jr{position:relative;display:grid;grid-template-columns:60px 1fr;padding:0}
+.jr .g{position:relative;align-self:stretch}
+.jr .g .ln{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px}
+.jr .g .c{left:12px;background:var(--accent)}.jr .g .d{left:38px;background:var(--ink)}
+.jr .g .d.st{top:25px}
+.jr:first-child .g .c{top:25px}.jr:last-child .g .ln{bottom:auto;height:25px}
+.jr .g .dt{position:absolute;top:20px;width:10px;height:10px;border-radius:50%;margin-left:-5px}
+.jr .g .dt.c{left:12px;background:var(--accent)}.jr .g .dt.d{left:38px;background:var(--ink)}
+.jr .g .br{position:absolute;top:24px;left:12px;width:26px;height:2px;background:linear-gradient(90deg,var(--accent),var(--ink))}
+.jr .bx{all:unset;display:block;box-sizing:border-box;padding:14px 0 14px;font-size:14.5px;line-height:1.45;color:var(--text)}
 button.bx{cursor:pointer}
 button.bx:hover b{color:var(--accent)}
-.jr .bx small{display:block;font-size:12.5px;color:var(--mute);margin-bottom:2px;letter-spacing:.01em}
+.jr .bx small{display:block;font-size:12px;color:#A3A39C;margin-bottom:1px;font-variant-numeric:tabular-nums}
 .jr .bx b{display:block;font-weight:600;color:var(--ink);transition:color .15s}
-.jr.c .bx{grid-column:1;grid-row:1;text-align:right}
-.jr.d .bx{grid-column:3;grid-row:1}
-.jr.c .dt{background:#C99AA3}.jr.d .dt{background:#2E2E2E}
-.jr.m{grid-template-columns:1fr}
-.jr.m .dt{grid-column:1;width:16px;height:16px;background:linear-gradient(90deg,#C99AA3 50%,#2E2E2E 50%)}
-.jr.m .bx{grid-column:1;text-align:center;background:var(--bg);position:relative;z-index:1;padding:6px 12px 2px;max-width:340px;justify-self:center}
-.jr.nx .dt{background:var(--accent)}
 .jr.nx .bx b{color:var(--accent)}
-.jmeet{position:relative;z-index:1;text-align:center;margin:18px 0 4px}
-.jmeet span{display:inline-block;background:var(--accent);color:#fff;font-size:12.5px;padding:5px 12px;border-radius:999px;letter-spacing:.02em}
-.jl .ar{transition:opacity .2s}
-.jov.f-c .jr.d,.jov.f-d .jr.c{opacity:.25}
-.jhd button{all:unset;cursor:pointer}
-.jhd button[aria-pressed=true]{color:var(--ink);font-weight:600}
-@media (max-width:640px){.jpan{padding:24px 16px 40px}.jr,.jhd{grid-template-columns:1fr 32px 1fr}.jr .bx{font-size:13.5px}.jhd{top:-24px}}
+.jr{transition:opacity .2s}
+.jov.f-c .jr:not(.hc),.jov.f-d .jr:not(.hd){opacity:.28}
+@media (max-width:640px){.jpan{padding:24px 16px 40px}.jleg{top:-24px}.jr .bx{font-size:14px}}
 .ctl{display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;flex-wrap:wrap;margin:0 0 28px}
 .ctl button{all:unset;cursor:pointer;font-size:14px;color:var(--mute);padding:2px 0;border-bottom:1.5px solid transparent;transition:color .15s}
 .ctl button:hover{color:var(--ink)}
@@ -319,7 +312,7 @@ const CASES = [
    res:'Data pipeline built; photo collection is under way.',
    tools:['Python','Computer vision','Data collection'],
    fig:'thesis' }
-,{ id:'forecast', yr:'2025–26', org:'EDHEC Business School', place:'Lille / Paris', when:'Data project', role:'MSc Data & AI', type:'MSc Data Analytics & AI',
+,{ id:'forecast', yr:'2026', org:'EDHEC Business School', place:'Lille / Paris', when:'Data project', role:'MSc Data & AI', type:'MSc Data Analytics & AI',
    title:'Forecasting six months of daily electricity prices',
    tags:'Forecasting · Regression',
    q:'Predict the daily electricity price from January to June 2025 from its drivers: gas and CO2 prices, wind, solar, temperature and demand. Graded on RMSE, with a target below 4.65.',
@@ -563,7 +556,7 @@ const META = {
   knitflow:{y:'2025–now', fy:'2025–auj.', d:209912, k:['craft']},
   thesis:{y:'2026–27', d:202706, k:['craft','ml']},
   sncf:{y:'2026', d:202611, k:['ana']},
-  forecast:{y:'2025–26', d:202601, k:['ml','ana']},
+  forecast:{y:'2026', d:202603, k:['ml','ana']},
   vix:{y:'2026', d:202612, k:['ml','ana']}
 };
 let FILT='all', SORT='rel';
@@ -745,9 +738,9 @@ document.getElementById('side').innerHTML = sideHTML();
 const JR = [
   {k:'c', y:'2015–2018', o:'Anyang Arts High School', en:'Creative writing', fr:'Création littéraire'},
   {k:'c', y:'2019–2023', o:'Sejong University', en:'Cultural Industry Management and Education', fr:'Management des industries culturelles et sciences de l’éducation'},
-  {k:'d', y:'2022', o:'Coloso', to:'coloso', en:'Digital Marketer: dashboards and reports', fr:'Digital Marketer : tableaux de bord et reportings'},
+  {k:'m', y:'2022', o:'Coloso', to:'coloso', en:'Digital Marketer at an online school for art and craft classes: dashboards and reports', fr:'Digital Marketer dans une école en ligne de cours d’art et d’artisanat : tableaux de bord et reportings'},
   {k:'d', y:'2022–2023', o:'Alarmy', to:'alarmy', en:'App Product Data Analyst', fr:'App Product Data Analyst'},
-  {k:'m', y:'2023–2024', o:'Asiance', to:'asiance', en:'Data and digital strategy for luxury houses, Seoul', fr:'Data et stratégie digitale pour des maisons de luxe, Séoul', meet:true},
+  {k:'m', y:'2023–2024', o:'Asiance', to:'asiance', en:'Data and digital strategy for luxury houses, Seoul', fr:'Data et stratégie digitale pour des maisons de luxe, Séoul'},
   {k:'d', y:'2024', o:'EDHEC Business School', en:'Moved to France. Grande École + MSc Data & AI', fr:'Arrivée en France. Grande École + MSc Data & AI'},
   {k:'m', y:'2025 – now', o:'Knitflow', to:'knitflow', en:'My own knitting app, designed and built by me', fr:'Mon application de tricot, conçue et développée par moi'},
   {k:'m', y:'2025', o:'Berluti (LVMH)', to:'berluti', en:'Client and sales data at a leather-goods house', fr:'Données clients et ventes chez un maroquinier'},
@@ -756,16 +749,18 @@ const JR = [
   {k:'m', y:'From March 2027', fy:'Dès mars 2027', o:'Next', fo:'Prochaine étape', en:'A data analyst role in luxury, in Paris', fr:'Un poste de data analyst dans le luxe, à Paris', nx:true}
 ];
 function journeyHTML(){
-  const fr=LANG==='fr';
-  const row=r=>{ const t=`<small>${fr&&r.fy?r.fy:r.y}</small><b>${fr&&r.fo?r.fo:r.o}</b>${fr?r.fr:r.en}`;
+  const fr=LANG==='fr', d0=JR.findIndex(r=>r.k!=='c');
+  const row=(r,i)=>{ const t=`<small>${fr&&r.fy?r.fy:r.y}</small><b>${fr&&r.fo?r.fo:r.o}</b>${fr?r.fr:r.en}`;
     const bx=r.to?`<button class="bx" data-to="${r.to}">${t}</button>`:`<div class="bx">${t}</div>`;
-    return (r.meet?`<li class="jmeet"><span>${fr?'Les deux fils se rejoignent dans le luxe':'The two threads meet in luxury'}</span></li>`:'')+`<li class="jr ${r.k}${r.nx?' nx':''}"><i class="dt"></i>${bx}</li>`; };
+    const hc=r.k!=='d', hd=r.k!=='c';
+    const g=`<span class="g"><i class="ln c"></i>${i>=d0?`<i class="ln d${i===d0?' st':''}"></i>`:''}${r.k==='m'?'<i class="br"></i>':''}${hc?'<i class="dt c"></i>':''}${hd?'<i class="dt d"></i>':''}</span>`;
+    return `<li class="jr${hc?' hc':''}${hd?' hd':''}${r.nx?' nx':''}">${g}${bx}</li>`; };
   return `<div class="jpan" role="dialog" aria-modal="true" aria-label="${fr?'Mon parcours':'My journey'}">
     <button class="jx" id="jclose" aria-label="${fr?'Fermer':'Close'}">×</button>
     <h2>${fr?'Mon parcours':'My journey'}</h2>
-    <p class="jsub">${fr?'Deux fils traversent mon parcours : l’artisanat et la culture, et la data. Ils ont commencé séparément, à Séoul. Depuis 2023, ils se rejoignent dans le luxe.':'Two threads run through my path: craft and culture, and data. They started apart, in Seoul. Since 2023 they meet in luxury.'}</p>
-    <div class="jhd"><span><button data-jf="c" aria-pressed="false">${fr?'Artisanat et culture':'Craft and culture'}<i style="background:#C99AA3"></i></button></span><span></span><span><button data-jf="d" aria-pressed="false"><i style="background:#2E2E2E"></i>Data</button></span></div>
-    <ol class="jl two">${JR.filter(r=>r.k!=='m').slice(0,4).map(row).join('')}</ol><ol class="jl one">${JR.slice(4).map(row).join('')}</ol></div>`;
+    <p class="jsub">${fr?'Deux fils traversent mon parcours : l’artisanat et la culture, et la data. Le premier commence par l’écriture, le second en 2022. Depuis, presque tout ce que je fais les relie.':'Two threads run through my path: craft and culture, and data. The first starts with writing, the second in 2022. Since then, almost everything I do joins the two.'}</p>
+    <div class="jleg"><button data-jf="c" aria-pressed="false"><i style="background:var(--accent)"></i>${fr?'Artisanat et culture':'Craft and culture'}</button><button data-jf="d" aria-pressed="false"><i style="background:var(--ink)"></i>Data</button></div>
+    <ol class="jl">${JR.map(row).join('')}</ol></div>`;
 }
 function openJourney(){ const o=document.getElementById('jov'); o.className='jov'; o.innerHTML=journeyHTML(); o.hidden=false; requestAnimationFrame(()=>o.classList.add('on')); document.body.style.overflow='hidden'; document.getElementById('jclose').focus(); }
 function closeJourney(){ const o=document.getElementById('jov'); if(o.hidden) return; o.classList.remove('on'); document.body.style.overflow=''; setTimeout(()=>{o.hidden=true; const b=document.getElementById('jopen'); b&&b.focus();},250); }
