@@ -55,6 +55,47 @@ html[lang=fr] .cta .btn{padding-left:14px;padding-right:14px}
 .box{position:relative;aspect-ratio:1/1.1;background:var(--card);border-radius:14px;display:grid;place-items:center;overflow:hidden;transition:background .2s}
 .card:hover .box{background:#E5E5E1}
 .me small.av{display:flex;align-items:center;gap:7px;white-space:nowrap}.avd{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+
+.jbtn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:15px;color:var(--accent);border-bottom:1.5px dotted currentColor;padding-bottom:1px}
+.jbtn:hover{border-bottom-style:solid}
+.jov{position:fixed;inset:0;z-index:50;background:rgba(22,22,22,.32);display:flex;justify-content:flex-end;opacity:0;transition:opacity .25s}
+.jov.on{opacity:1}
+.jov[hidden]{display:none}
+.jpan{width:min(640px,100%);height:100%;overflow-y:auto;background:var(--bg);padding:40px 40px 56px;box-sizing:border-box;transform:translateX(24px);transition:transform .3s}
+.jov.on .jpan{transform:none}
+.jx{all:unset;cursor:pointer;float:right;font-size:26px;line-height:1;color:var(--mute);padding:4px 8px}
+.jpan h2{font-size:28px;font-weight:500;margin:4px 0 10px;color:var(--ink);letter-spacing:-.01em}
+.jsub{font-size:15.5px;line-height:1.55;color:var(--text);margin:0 0 28px;max-width:46ch}
+.jhd{display:grid;grid-template-columns:1fr 56px 1fr;position:sticky;top:-40px;background:var(--bg);padding:14px 0 12px;z-index:2;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line)}
+.jhd span:first-child{text-align:right}
+.jhd i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 7px;vertical-align:0}
+.jl{list-style:none;margin:0;padding:8px 0 0;position:relative}
+.jl::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--accent)}
+.jl.two::before{width:12px;margin-left:-6px;background:linear-gradient(90deg,#C99AA3 0 2px,transparent 2px 10px,#2E2E2E 10px 12px)}
+.jl.two .jr.c .dt{transform:translateX(-5px)}.jl.two .jr.d .dt{transform:translateX(5px)}
+.jl.one{padding-top:0}
+.jr{display:grid;grid-template-columns:1fr 56px 1fr;align-items:start;padding:14px 0;position:relative}
+.jr .dt{grid-column:2;justify-self:center;width:12px;height:12px;border-radius:50%;margin-top:4px;position:relative;z-index:1;box-shadow:0 0 0 4px var(--bg)}
+.jr .bx{all:unset;display:block;box-sizing:border-box;font-size:14.5px;line-height:1.45;color:var(--text)}
+button.bx{cursor:pointer}
+button.bx:hover b{color:var(--accent)}
+.jr .bx small{display:block;font-size:12.5px;color:var(--mute);margin-bottom:2px;letter-spacing:.01em}
+.jr .bx b{display:block;font-weight:600;color:var(--ink);transition:color .15s}
+.jr.c .bx{grid-column:1;grid-row:1;text-align:right}
+.jr.d .bx{grid-column:3;grid-row:1}
+.jr.c .dt{background:#C99AA3}.jr.d .dt{background:#2E2E2E}
+.jr.m{grid-template-columns:1fr}
+.jr.m .dt{grid-column:1;width:16px;height:16px;background:linear-gradient(90deg,#C99AA3 50%,#2E2E2E 50%)}
+.jr.m .bx{grid-column:1;text-align:center;background:var(--bg);position:relative;z-index:1;padding:6px 12px 2px;max-width:340px;justify-self:center}
+.jr.nx .dt{background:var(--accent)}
+.jr.nx .bx b{color:var(--accent)}
+.jmeet{position:relative;z-index:1;text-align:center;margin:18px 0 4px}
+.jmeet span{display:inline-block;background:var(--accent);color:#fff;font-size:12.5px;padding:5px 12px;border-radius:999px;letter-spacing:.02em}
+.jl .ar{transition:opacity .2s}
+.jov.f-c .jr.d,.jov.f-d .jr.c{opacity:.25}
+.jhd button{all:unset;cursor:pointer}
+.jhd button[aria-pressed=true]{color:var(--ink);font-weight:600}
+@media (max-width:640px){.jpan{padding:24px 16px 40px}.jr,.jhd{grid-template-columns:1fr 32px 1fr}.jr .bx{font-size:13.5px}.jhd{top:-24px}}
 .tag{position:absolute;left:18px;top:16px;font-size:14.5px;color:var(--mute);z-index:1}
 .box:has(.v.photo.full) .tag{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35)}
 .card h3{margin:16px 0 2px;font-size:17px;font-weight:500;color:var(--ink)}
@@ -174,6 +215,7 @@ html[lang=fr] .cta .btn{padding-left:14px;padding-right:14px}
   <main class="main" id="app"></main>
 </div>
 <div class="toast" id="toast" hidden></div>
+<div class="jov" id="jov" hidden></div>
 
 <script>
 
@@ -334,15 +376,15 @@ const UI = {
        intro:`Je suis <b>data analyst</b> et <b>passionnée d’artisanat</b>, convaincue que la technologie doit servir le <b>geste humain</b>. J’analyse les données marché et clients du luxe pour éclairer les décisions business, et j’automatise les processus pour rendre les équipes plus efficaces, dernièrement chez <span class="lk" data-to="richemont" role="link" tabindex="0">Richemont</span> et <span class="lk" data-to="berluti" role="link" tabindex="0">Berluti</span> (LVMH). Tricoteuse moi-même, j’ai créé <span class="lk" data-to="knitflow" role="link" tabindex="0">Knitflow</span>, une application pour les tricoteurs, et mon <span class="lk" data-to="thesis" role="link" tabindex="0">mémoire à l’EDHEC</span> développe un modèle de machine learning qui compte les mailles à partir d’une photo.` }
 };
 const FR_CARDS = {
-  richemont:{ tag:'Stage', sub:'Market Intelligence luxe, 2026' },
-  asiance:{ tag:'Conseil', sub:'Projets d’analyse business pour des maisons de luxe, 2023–24' },
+  richemont:{ tag:'Stage', sub:'Market Intelligence luxe' },
+  asiance:{ tag:'Conseil', sub:'Projets d’analyse business pour des maisons de luxe' },
   thesis:{ tag:'Mémoire de master', name:'Mémoire EDHEC en machine learning', sub:'Compter les mailles par vision par ordinateur' },
-  berluti:{ tag:'Stage', sub:'Reporting clients et ventes, 2025' },
-  knitflow:{ tag:'Entrepreneuriat', sub:'Mon application de tricot, depuis 2025' },
+  berluti:{ tag:'Stage', sub:'Reporting clients et ventes' },
+  knitflow:{ tag:'Entrepreneuriat', sub:'Mon application de tricot' },
   forecast:{ tag:'Projet data', name:'Prévision du prix de l’électricité', sub:'Prévision de prix journaliers, MSc EDHEC' },
   sncf:{ tag:'Projet data', name:'Le paradoxe de satisfaction SNCF', sub:'Data Visualization, MSc EDHEC' },
   vix:{ tag:'Projet data', name:'Stress de marché et prévision', sub:'Research Methods, MSc EDHEC' },
-  alarmy:{ tag:'Start-up tech', sub:'Méthodologie agile, 2022–23' }
+  alarmy:{ tag:'Start-up tech', sub:'Méthodologie agile' }
 };
 const FR_CASES = {
   sncf:{ role:'MSc Data & AI', when:'Projet data',
@@ -466,10 +508,10 @@ const short = c => c.org.replace(' Business School','').replace(' (LVMH)','');
 
 /* the six cards, in the order they tell the story */
 const CARDS = [
-  { id:'richemont', tag:'Internship', name:'Richemont', sub:'Luxury Market Intelligence, 2026', v:()=>`<div class="v photo full rmc"><img src="${A.rm_card}" alt="High jewellery campaign photo"><img class="ovl" src="${A.rm_logo}" alt="Richemont"></div>` },
-  { id:'asiance', tag:'Consulting', name:'Asiance', sub:'Business analytics projects for luxury houses, 2023–24', v:()=>`<div class="v dklogos">${[['cartier',24],['chanel',11],['fendi',15],['chaumet',31],['kering',24],['lvmh',18]].map(([l,hh])=>`<img src="${A[l]}" alt="${l}" style="height:${hh}px">`).join('')}</div>` },
-  { id:'berluti', tag:'Internship', name:'Berluti (LVMH)', sub:'Client and sales reporting, 2025', v:()=>`<div class="v photo full rmc"><img src="${A.bl_card}" alt="Berluti lookbook photo"><img class="ovl" style="width:48%" src="${A.bl_logo}" alt="Berluti"></div>` },
-  { id:'knitflow', tag:'Entrepreneurship', name:'Knitflow', sub:'My own knitting app, 2025 to now', v:()=>`<div class="v kfl"><div class="ico"><img src="${A.knitflow}" alt="Knitflow app icon"></div></div>` },
+  { id:'richemont', tag:'Internship', name:'Richemont', sub:'Luxury Market Intelligence', v:()=>`<div class="v photo full rmc"><img src="${A.rm_card}" alt="High jewellery campaign photo"><img class="ovl" src="${A.rm_logo}" alt="Richemont"></div>` },
+  { id:'asiance', tag:'Consulting', name:'Asiance', sub:'Business analytics projects for luxury houses', v:()=>`<div class="v dklogos">${[['cartier',24],['chanel',11],['fendi',15],['chaumet',31],['kering',24],['lvmh',18]].map(([l,hh])=>`<img src="${A[l]}" alt="${l}" style="height:${hh}px">`).join('')}</div>` },
+  { id:'berluti', tag:'Internship', name:'Berluti (LVMH)', sub:'Client and sales reporting', v:()=>`<div class="v photo full rmc"><img src="${A.bl_card}" alt="Berluti lookbook photo"><img class="ovl" style="width:48%" src="${A.bl_logo}" alt="Berluti"></div>` },
+  { id:'knitflow', tag:'Entrepreneurship', name:'Knitflow', sub:'My own knitting app', v:()=>`<div class="v kfl"><div class="ico"><img src="${A.knitflow}" alt="Knitflow app icon"></div></div>` },
   { id:'thesis', tag:'Master’s thesis', name:'EDHEC machine learning thesis', sub:'Counting stitches with computer vision', v:()=>`<div class="v thp"><img src="${A.t_pair}" alt="Scan to Count concept screens: camera, then a result of 18 stitches"></div>` },
   { id:'sncf', tag:'Data project', name:'SNCF satisfaction paradox', sub:'Data Visualization, EDHEC MSc', v:()=>`<div class="v photo full rmc"><img src="${A.sn_card}" alt="Traveler having breakfast in a TGV INOUI first-class carriage"><i class="shd"></i><img class="ovl" style="width:54%" src="${A.sn_logo}" alt="SNCF"></div>` },
   { id:'forecast', tag:'Data project', name:'Electricity price forecasting', sub:'Daily price forecast, EDHEC MSc', v:()=>`<div class="v fcv">${fcChart('card')}</div>` },
@@ -485,6 +527,7 @@ function sideHTML(){
     <li style="white-space:nowrap">${svg('cap')}${T('edu')}</li>
     <li>${svg('chat')}${T('lang')}</li>
   </ul>
+  <button class="jbtn" id="jopen">${LANG==='fr'?'Mon parcours en un coup d’œil':'My journey at a glance'} <span aria-hidden="true">→</span></button>
   <p class="cap">${T('toolsCap')}</p>
   <p class="tools">${T('tools')}</p>
   <div class="cta"><span class="ci"><a class="mail" href="mailto:${EMAIL}">${EMAIL}</a><a class="li" href="https://www.linkedin.com/in/herimshin" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></span></div>`;
@@ -666,13 +709,46 @@ function setLang(l){ LANG=l; try{localStorage.setItem('lang',l);}catch(e){} docu
 document.documentElement.lang=LANG;
 try{ matchMedia('(max-width:640px)').addEventListener('change',()=>{ if(cur==='forecast'||cur==='vix'||cur==='sncf'){ const y=scrollY; go(cur); scrollTo(0,y); } }); }catch(e){}
 document.getElementById('side').innerHTML = sideHTML();
+
+/* journey: two threads, craft & culture vs data, meeting in luxury */
+const JR = [
+  {k:'c', y:'2015–2018', o:'Anyang Arts High School', en:'Creative writing', fr:'Création littéraire'},
+  {k:'c', y:'2019–2023', o:'Sejong University', en:'Cultural Industry Management and Education', fr:'Management des industries culturelles et sciences de l’éducation'},
+  {k:'d', y:'2022', o:'Coloso', to:'coloso', en:'Digital Marketer: dashboards and reports', fr:'Digital Marketer : tableaux de bord et reportings'},
+  {k:'d', y:'2022–2023', o:'Alarmy', to:'alarmy', en:'App Product Data Analyst', fr:'App Product Data Analyst'},
+  {k:'m', y:'2023–2024', o:'Asiance', to:'asiance', en:'Data and digital strategy for luxury houses, Seoul', fr:'Data et stratégie digitale pour des maisons de luxe, Séoul', meet:true},
+  {k:'d', y:'2024', o:'EDHEC Business School', en:'Moved to France. Grande École + MSc Data & AI', fr:'Arrivée en France. Grande École + MSc Data & AI'},
+  {k:'m', y:'2025 – now', o:'Knitflow', to:'knitflow', en:'My own knitting app, designed and built by me', fr:'Mon application de tricot, conçue et développée par moi'},
+  {k:'m', y:'2025', o:'Berluti (LVMH)', to:'berluti', en:'Client and sales data at a leather-goods house', fr:'Données clients et ventes chez un maroquinier'},
+  {k:'m', y:'2026', o:'Richemont', to:'richemont', en:'Market intelligence for jewellery and watch maisons', fr:'Market intelligence pour des maisons de joaillerie et d’horlogerie'},
+  {k:'m', y:'2026–2027', o:'EDHEC thesis', to:'thesis', en:'Counting knitting stitches with computer vision', fr:'Compter les mailles de tricot par vision par ordinateur'},
+  {k:'m', y:'From March 2027', fy:'Dès mars 2027', o:'Next', fo:'Prochaine étape', en:'A data analyst role in luxury, in Paris', fr:'Un poste de data analyst dans le luxe, à Paris', nx:true}
+];
+function journeyHTML(){
+  const fr=LANG==='fr';
+  const row=r=>{ const t=`<small>${fr&&r.fy?r.fy:r.y}</small><b>${fr&&r.fo?r.fo:r.o}</b>${fr?r.fr:r.en}`;
+    const bx=r.to?`<button class="bx" data-to="${r.to}">${t}</button>`:`<div class="bx">${t}</div>`;
+    return (r.meet?`<li class="jmeet"><span>${fr?'Les deux fils se rejoignent dans le luxe':'The two threads meet in luxury'}</span></li>`:'')+`<li class="jr ${r.k}${r.nx?' nx':''}"><i class="dt"></i>${bx}</li>`; };
+  return `<div class="jpan" role="dialog" aria-modal="true" aria-label="${fr?'Mon parcours':'My journey'}">
+    <button class="jx" id="jclose" aria-label="${fr?'Fermer':'Close'}">×</button>
+    <h2>${fr?'Mon parcours':'My journey'}</h2>
+    <p class="jsub">${fr?'Deux fils traversent mon parcours : l’artisanat et la culture, et la data. Ils ont commencé séparément, à Séoul. Depuis 2023, ils se rejoignent dans le luxe.':'Two threads run through my path: craft and culture, and data. They started apart, in Seoul. Since 2023 they meet in luxury.'}</p>
+    <div class="jhd"><span><button data-jf="c" aria-pressed="false">${fr?'Artisanat et culture':'Craft and culture'}<i style="background:#C99AA3"></i></button></span><span></span><span><button data-jf="d" aria-pressed="false"><i style="background:#2E2E2E"></i>Data</button></span></div>
+    <ol class="jl two">${JR.filter(r=>r.k!=='m').slice(0,4).map(row).join('')}</ol><ol class="jl one">${JR.slice(4).map(row).join('')}</ol></div>`;
+}
+function openJourney(){ const o=document.getElementById('jov'); o.className='jov'; o.innerHTML=journeyHTML(); o.hidden=false; requestAnimationFrame(()=>o.classList.add('on')); document.body.style.overflow='hidden'; document.getElementById('jclose').focus(); }
+function closeJourney(){ const o=document.getElementById('jov'); if(o.hidden) return; o.classList.remove('on'); document.body.style.overflow=''; setTimeout(()=>{o.hidden=true; const b=document.getElementById('jopen'); b&&b.focus();},250); }
 document.addEventListener('click', async e=>{
+  if(e.target.closest('#jopen')){ openJourney(); return; }
+  const jo=document.getElementById('jov'); if(!jo.hidden){ if(e.target===jo||e.target.closest('#jclose')){ closeJourney(); return; }
+    const jf=e.target.closest('[data-jf]'); if(jf){ const on=jf.getAttribute('aria-pressed')!=='true'; jo.querySelectorAll('[data-jf]').forEach(b=>b.setAttribute('aria-pressed','false')); jf.setAttribute('aria-pressed',on); jo.classList.remove('f-c','f-d'); if(on) jo.classList.add('f-'+jf.dataset.jf); return; }
+    if(e.target.closest('[data-to]')) closeJourney(); }
   const lb=e.target.closest('[data-lang]'); if(lb){ setLang(lb.dataset.lang); return; }
   const g=e.target.closest('[data-go]'); if(g){ go('home'); return; }
   const t=e.target.closest('[data-to]'); if(t){ go(t.dataset.to); return; }
   if(e.target.closest('#mailb')){ try{ await navigator.clipboard.writeText(EMAIL); toast(T('copied')); }catch(err){ toast(EMAIL); } return; }
 });
-document.addEventListener('keydown', e=>{ const t=e.target.closest&&e.target.closest('.lk'); if(t && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); go(t.dataset.to); } });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeJourney(); const t=e.target.closest&&e.target.closest('.lk'); if(t && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); go(t.dataset.to); } });
 window.addEventListener('hashchange',()=>{ const v=location.hash.slice(1)||'home'; if(v!==cur) go(v); });
 go(location.hash.slice(1)||'home');
 </script>
