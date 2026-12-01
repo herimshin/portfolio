@@ -78,7 +78,7 @@ html[lang=fr] .cta .btn{padding-left:14px;padding-right:14px}
 .jr.nx .g::before{background:var(--accent);border-color:var(--accent)}
 .jr .tgs{display:flex;gap:14px;margin-top:5px;font-size:12px}
 .jr .tg{display:inline-flex;align-items:center;gap:6px;color:var(--mute)}
-.jr .tg::before{content:"";width:12px;height:2px;background:currentColor}
+.jr .tg svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .jr .tg.c{color:var(--accent)}.jr .tg.d{color:var(--ink)}
 .jov-ov{margin:6px 0 10px}
 .jov-ov svg{display:block;width:100%;height:auto}
@@ -526,7 +526,7 @@ const CARDS = [
 const FAVI = { richemont:'rm_icon', berluti:'berluti', asiance:'f_asiance', coloso:'f_coloso', thesis:'f_edhec', forecast:'f_edhec', vix:'f_edhec', sncf:'f_edhec', alarmy:'alarmy', knitflow:'knitflow' };
 
 function sideHTML(){
-  return `<div class="me"><img src="${A.photo}" alt="Portrait of Hérim Shin"><div><b>Hérim Shin</b><small class="av"><i class="avd"></i>${T('avail')}</small></div><div class="lng"><button data-lang="en" class="${LANG==='en'?'on':''}">EN</button><button data-lang="fr" class="${LANG==='fr'?'on':''}">FR</button></div></div>
+  return `<div class="me"><img src="${A.photo}" alt="Portrait of Hérim Shin"><div><b>Hérim Shin</b><small class="av">${T('avail')}</small></div><div class="lng"><button data-lang="en" class="${LANG==='en'?'on':''}">EN</button><button data-lang="fr" class="${LANG==='fr'?'on':''}">FR</button></div></div>
   <p class="intro">${T('intro')}</p>
   <ul class="facts">
     <li>${svg('pin')}${T('loc')}</li>
@@ -755,7 +755,8 @@ const JR = [
 ];
 function journeyHTML(){
   const fr=LANG==='fr', d0=JR.findIndex(r=>r.k!=='c');
-  const row=r=>{ const tg=`<span class="tgs">${r.k!=='d'?`<span class="tg c">${fr?'Artisanat et culture':'Craft and culture'}</span>`:''}${r.k!=='c'?`<span class="tg d">Data</span>`:''}</span>`;
+  const IC={c:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M5.5 7.5c5 .5 9.5 5 10.5 12"/><path d="M3.8 12.8c4-.6 8 1.8 9.6 7.2"/><path d="M9.5 3.9c3.5 2 6.8 6.4 7.6 11.6"/></svg>', d:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-6"/><path d="M12 20V8"/><path d="M17 20V4"/></svg>'};
+  const row=r=>{ const tg=`<span class="tgs">${r.k!=='d'?`<span class="tg c">${IC.c}${fr?'Artisanat et culture':'Craft and culture'}</span>`:''}${r.k!=='c'?`<span class="tg d">${IC.d}Data</span>`:''}</span>`;
     const t=`${r.ch?`<span class="chl">${fr&&r.fch?r.fch:r.ch}</span>`:''}<small>${fr&&r.fy?r.fy:r.y}</small><b>${fr&&r.fo?r.fo:r.o}</b>${fr?r.fr:r.en}${r.nx?'':tg}`;
     const bx=r.to?`<button class="bx" data-to="${r.to}">${t}</button>`:`<div class="bx">${t}</div>`;
     return `<li class="jr${r.k!=='d'?' hc':''}${r.k!=='c'?' hd':''}${r.nx?' nx':''}"><span class="g"></span>${bx}</li>`; };
@@ -763,7 +764,7 @@ function journeyHTML(){
     <button class="jx" id="jclose" aria-label="${fr?'Fermer':'Close'}">×</button>
     <h2>${fr?'Mon parcours':'My journey'}</h2>
     <p class="jsub">${fr?'Deux fils traversent mon parcours : l’artisanat et la culture, et la data. L’artisanat et la culture d’abord, dès 2015. La data arrive en 2022. Depuis 2023, presque tout ce que je fais mêle les deux.':'Two threads run through my path: craft and culture, and data. Craft and culture comes first, from 2015. Data joins in 2022. Since 2023, almost everything I do uses both.'}</p>
-    ${overviewSVG()}<ol class="jl">${JR.map(row).join('')}</ol></div>`;
+    <ol class="jl">${JR.map(row).join('')}</ol></div>`;
 }
 /* at-a-glance: two horizontal lanes over time, one bar per step */
 const JSPAN={'Anyang Arts High School':[2015.2,2018.1],'Sejong University':[2019.2,2023.15],'Coloso':[2022,2022.75],'Alarmy':[2022.8,2023.1],'Asiance':[2023.35,2024.5],'EDHEC Business School':[2024.7,2027.2],'Knitflow':[2025,2026.95],'Berluti (LVMH)':[2025.5,2026],'Richemont':[2026,2026.55],'EDHEC thesis':[2026,2027.2]};
