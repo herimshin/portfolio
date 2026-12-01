@@ -89,8 +89,7 @@ html[lang=fr] .cta .btn{padding-left:14px;padding-right:14px}
 .jov-ov svg{display:block;width:100%;height:auto}
 .jmv{display:grid;grid-template-columns:32px 1fr;margin:14px 0 4px}
 .jmv .g{position:relative}
-.jmv .g::before{content:"";position:absolute;left:2px;top:0;width:12px;height:100%;background:var(--bg)}
-.jmv .g::after{content:"";position:absolute;left:7px;top:0;height:100%;border-left:1.5px dashed var(--accent)}
+.jmv .g svg{position:absolute;left:-2px;top:5px;width:20px;height:20px;padding:2px 0;color:var(--accent);background:var(--bg)}
 .jmv .chl{display:block;font-size:13px;color:var(--accent);margin:6px 0 6px}
 .jmv .mvt{display:block;font-size:15.5px;line-height:1.45;color:var(--ink);font-weight:500;padding-bottom:10px}
 .jr .bx .chl{display:block;font-size:13px;color:#A3A39C;margin:6px 0 6px}
@@ -770,7 +769,7 @@ function journeyHTML(){
   const fr=LANG==='fr', d0=JR.findIndex(r=>r.k!=='c');
   const IC={c:"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\"/><path d=\"M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z\"/></svg>", d:"<svg viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,202H214V40a6,6,0,0,0-6-6H152a6,6,0,0,0-6,6V82H96a6,6,0,0,0-6,6v42H48a6,6,0,0,0-6,6v66H32a6,6,0,0,0,0,12H224a6,6,0,0,0,0-12ZM158,46h44V202H158ZM102,94h44V202H102ZM54,142H90v60H54Z\"/></svg>"};
   const tgC=`<span class="tg c" title="${fr?'Artisanat et culture':'Craft and culture'}">${IC.c}</span>`, tgD=`<span class="tg d" title="Data">${IC.d}</span>`;
-  const row=r=>{ if(r.mv) return `<li class="jmv"><span class="g"></span><div class="bx"><span class="chl">${fr?'Corée du Sud':'South Korea'} → France</span><span class="mvt">${fr?r.fr:r.en}</span></div></li>`;
+  const row=r=>{ if(r.mv) return `<li class="jmv"><span class="g"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><svg class='lucide lucide-plane-takeoff' xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' > <path d='M2 22h20' /> <path d='M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z' /></svg></span><div class="bx"><span class="chl">${fr?'Corée du Sud':'South Korea'} → France</span><span class="mvt">${fr?r.fr:r.en}</span></div></li>`;
     const tg=r.nx?'':`<span class="tgs">${r.k!=='d'?tgC:''}${r.k!=='c'?tgD:''}</span>`, qt=fr?r.fq:r.q;
     const t=`${r.ch?`<span class="chl">${fr&&r.fch?r.fch:r.ch}</span>`:''}<small>${fr&&r.fy?r.fy:r.y}</small><b>${fr&&r.fo?r.fo:r.o}${tg}</b>${fr?r.fr:r.en}${qt?`<q>${qt}</q>`:''}${r.nx?`<a class="btn jcta" href="mailto:${EMAIL}">${T('touch')} →</a>`:''}`;
     const bx=r.to?`<button class="bx" data-to="${r.to}">${t}</button>`:`<div class="bx">${t}</div>`;
