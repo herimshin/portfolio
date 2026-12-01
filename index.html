@@ -547,6 +547,15 @@ const CARDS = [
   { id:'thesis', tag:'Master’s thesis', name:'EDHEC machine learning thesis', sub:'Counting stitches with computer vision', v:()=>`<div class="v thp"><img src="${A.t_pair}" alt="Scan to Count concept screens: camera, then a result of 18 stitches"></div>` },
   { id:'vix', tag:'Data project', name:'Market stress and forecasting', sub:'Research Methods, EDHEC MSc', v:()=>`<div class="v fcv">${vxChart('card')}</div>` }
 ];
+// Air France variant: same site, served at /air-france/ (or ?v=af). Reorders cards and reframes the intro around premium demand and pricing.
+const AF = /\/air-france\/?/.test(location.pathname) || /[?&]v=af\b/.test(location.search);
+if(AF){
+  UI.en.intro=`I’m a <b>data analyst</b> who analyses <b>demand and pricing</b> for premium brands. At <span class="lk" data-to="richemont" role="link" tabindex="0">Richemont</span>, I tracked airport passenger traffic, duty-free sales and luxury price gaps across six currencies for the Group’s maisons. At <span class="lk" data-to="berluti" role="link" tabindex="0">Berluti</span> (LVMH), I produced client and sales reporting across regions. I also built <span class="lk" data-to="knitflow" role="link" tabindex="0">Knitflow</span>, an app for knitters.`;
+  UI.fr.intro=`Je suis <b>data analyst</b> et j’analyse la <b>demande et les prix</b> des marques premium. Chez <span class="lk" data-to="richemont" role="link" tabindex="0">Richemont</span>, j’ai suivi le trafic passagers des aéroports, les ventes duty free et les écarts de prix du luxe dans six devises pour les maisons du Groupe. Chez <span class="lk" data-to="berluti" role="link" tabindex="0">Berluti</span> (LVMH), j’ai produit le reporting clients et ventes sur plusieurs régions. J’ai aussi créé <span class="lk" data-to="knitflow" role="link" tabindex="0">Knitflow</span>, une application pour les tricoteurs.`;
+  const ORD=['richemont','forecast','asiance','berluti','knitflow','sncf','vix','thesis'];
+  CARDS.sort((a,b)=>(ORD.indexOf(a.id)+1||99)-(ORD.indexOf(b.id)+1||99));
+  CARDS.find(c=>c.id==='richemont').sub='Travel retail and pricing'; FR_CARDS.richemont.sub='Travel retail et prix';
+}
 const FAVI = { richemont:'rm_icon', berluti:'berluti', asiance:'f_asiance', coloso:'f_coloso', thesis:'f_edhec', forecast:'f_edhec', vix:'f_edhec', sncf:'f_edhec', alarmy:'alarmy', knitflow:'knitflow' };
 
 function lngHTML(){ return `<button data-lang="en" class="${LANG==='en'?'on':''}">EN</button><button data-lang="fr" class="${LANG==='fr'?'on':''}">FR</button>`; }
