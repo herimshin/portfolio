@@ -100,6 +100,7 @@ button.bx:hover b{color:var(--accent)}
 .jr .bx small{display:block;font-size:12px;color:#A3A39C;margin-bottom:1px;font-variant-numeric:tabular-nums}
 .jr .bx b{display:block;font-weight:600;color:var(--ink);transition:color .15s}
 .jr.nx .bx b{color:var(--accent)}
+.jr.nx .bx{font-size:17px}.jcta{display:block;width:fit-content;margin-top:16px;text-decoration:none;font-size:15px;padding:9px 20px}.jcta:hover{background:var(--accent)}.jr.nx .bx b{font-size:21px;margin:2px 0 2px}.jr.nx .bx small{font-size:13px}
 .jr{transition:opacity .2s}
 .jov.f-c .jr:not(.hc),.jov.f-d .jr:not(.hd){opacity:.28}
 .jov.f-c .ov-d,.jov.f-d .ov-c{opacity:.2}
@@ -771,7 +772,7 @@ function journeyHTML(){
   const tgC=`<span class="tg c" title="${fr?'Artisanat et culture':'Craft and culture'}">${IC.c}</span>`, tgD=`<span class="tg d" title="Data">${IC.d}</span>`;
   const row=r=>{ if(r.mv) return `<li class="jmv"><span class="g"></span><div class="bx"><span class="chl">${fr?'Corée du Sud':'South Korea'} → France</span><span class="mvt">${fr?r.fr:r.en}</span></div></li>`;
     const tg=r.nx?'':`<span class="tgs">${r.k!=='d'?tgC:''}${r.k!=='c'?tgD:''}</span>`, qt=fr?r.fq:r.q;
-    const t=`${r.ch?`<span class="chl">${fr&&r.fch?r.fch:r.ch}</span>`:''}<small>${fr&&r.fy?r.fy:r.y}</small><b>${fr&&r.fo?r.fo:r.o}${tg}</b>${fr?r.fr:r.en}${qt?`<q>${qt}</q>`:''}`;
+    const t=`${r.ch?`<span class="chl">${fr&&r.fch?r.fch:r.ch}</span>`:''}<small>${fr&&r.fy?r.fy:r.y}</small><b>${fr&&r.fo?r.fo:r.o}${tg}</b>${fr?r.fr:r.en}${qt?`<q>${qt}</q>`:''}${r.nx?`<a class="btn jcta" href="mailto:${EMAIL}">${T('touch')} →</a>`:''}`;
     const bx=r.to?`<button class="bx" data-to="${r.to}">${t}</button>`:`<div class="bx">${t}</div>`;
     return `<li class="jr${r.k!=='d'?' hc':''}${r.k!=='c'?' hd':''}${r.nx?' nx':''}"><span class="g"></span>${bx}</li>`; };
   return `<div class="jpan" role="dialog" aria-modal="true" aria-label="${fr?'Mon parcours':'My journey'}">
