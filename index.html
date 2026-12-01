@@ -96,6 +96,15 @@ button.bx:hover b{color:var(--accent)}
 .jhd button{all:unset;cursor:pointer}
 .jhd button[aria-pressed=true]{color:var(--ink);font-weight:600}
 @media (max-width:640px){.jpan{padding:24px 16px 40px}.jr,.jhd{grid-template-columns:1fr 32px 1fr}.jr .bx{font-size:13.5px}.jhd{top:-24px}}
+.ctl{display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;flex-wrap:wrap;margin:0 0 28px}
+.ctl button{all:unset;cursor:pointer;font-size:14px;color:var(--mute);padding:2px 0;border-bottom:1.5px solid transparent;transition:color .15s}
+.ctl button:hover{color:var(--ink)}
+.ctl button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.flt{display:flex;gap:18px;flex-wrap:wrap}
+.srt{display:flex;gap:14px;align-items:baseline}.srt span{font-size:14px;color:#A3A39C}
+.card h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card h3 .yr{font-style:normal;font-size:12.5px;font-weight:400;color:#A3A39C;white-space:nowrap;flex:none}
+@media (max-width:640px){.ctl{margin-bottom:20px}.flt{gap:14px}}
 .tag{position:absolute;left:18px;top:16px;font-size:14.5px;color:var(--mute);z-index:1}
 .box:has(.v.photo.full) .tag{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35)}
 .card h3{margin:16px 0 2px;font-size:17px;font-weight:500;color:var(--ink)}
@@ -547,8 +556,30 @@ function tlHTML(){
     const inner=`<span class="d">${d}</span><span class="w"><b>${r.next?'<i class="tdot"></i>':''}${o}</b><span>${x}</span></span>`;
     return `<li>${r.to?`<button class="tr" data-to="${r.to}">${inner}</button>`:`<div class="tr nx">${inner}</div>`}</li>`}).join('')}</ol></section>`;
 }
+const META = {
+  richemont:{y:'2026', d:202607, k:['lux','ana']},
+  asiance:{y:'2023–24', d:202406, k:['lux','ana']},
+  berluti:{y:'2025', d:202512, k:['lux','ana']},
+  knitflow:{y:'2025–now', fy:'2025–auj.', d:209912, k:['craft']},
+  thesis:{y:'2026–27', d:202706, k:['craft','ml']},
+  sncf:{y:'2026', d:202611, k:['ana']},
+  forecast:{y:'2025–26', d:202601, k:['ml','ana']},
+  vix:{y:'2026', d:202612, k:['ml','ana']}
+};
+let FILT='all', SORT='rel';
+function gridHTML(){
+  const fr=LANG==='fr';
+  let L=CARDS.filter(k=>FILT==='all'||(META[k.id]&&META[k.id].k.includes(FILT)));
+  if(SORT==='date') L=L.slice().sort((a,b)=>(META[b.id]?.d||0)-(META[a.id]?.d||0));
+  return L.map(cardL).map(k=>{const m=META[k.id]||{}; return `<button class="card" data-to="${k.id}"><div class="box"><span class="tag">${k.tag}</span>${k.v()}</div><h3><span>${k.name}</span>${m.y?`<em class="yr">${fr&&m.fy?m.fy:m.y}</em>`:''}</h3><p>${k.sub}</p></button>`}).join('');
+}
 function homeHTML(){
-  return `<div class="grid">${CARDS.map(cardL).map(k=>`<button class="card" data-to="${k.id}"><div class="box"><span class="tag">${k.tag}</span>${k.v()}</div><h3>${k.name}</h3><p>${k.sub}</p></button>`).join('')}</div>`;
+  const fr=LANG==='fr';
+  const F=[['all',fr?'Tous':'All'],['lux',fr?'Luxe':'Luxury'],['ana','Analytics'],['ml','Machine learning'],['craft',fr?'Artisanat':'Craft']];
+  const S=[['rel',fr?'Pertinence':'Relevance'],['date','Date']];
+  return `<div class="ctl"><div class="flt" role="group" aria-label="${fr?'Filtrer':'Filter'}">${F.map(([v,l])=>`<button data-filt="${v}" aria-pressed="${FILT===v}">${l}</button>`).join('')}</div>
+    <div class="srt" role="group" aria-label="${fr?'Trier':'Sort'}"><span>${fr?'Trier :':'Sort:'}</span>${S.map(([v,l])=>`<button data-sort="${v}" aria-pressed="${SORT===v}">${l}</button>`).join('')}</div></div>
+  <div class="grid" id="grid">${gridHTML()}</div>`;
 }
 function fcSeries(){ if(fcSeries.c) return fcSeries.c; const D=A.fcdata, t=d=>Date.parse(d)/864e5;
   return fcSeries.c={hist:D.hist.map(r=>[t(r[0]),r[1]]), fc:D.fc.map(r=>[t(r[0]),r[1]]), va:D.val.map(r=>[t(r[0]),r[1]]), vp:D.val.map(r=>[t(r[0]),r[2]])}; }
@@ -739,6 +770,7 @@ function journeyHTML(){
 function openJourney(){ const o=document.getElementById('jov'); o.className='jov'; o.innerHTML=journeyHTML(); o.hidden=false; requestAnimationFrame(()=>o.classList.add('on')); document.body.style.overflow='hidden'; document.getElementById('jclose').focus(); }
 function closeJourney(){ const o=document.getElementById('jov'); if(o.hidden) return; o.classList.remove('on'); document.body.style.overflow=''; setTimeout(()=>{o.hidden=true; const b=document.getElementById('jopen'); b&&b.focus();},250); }
 document.addEventListener('click', async e=>{
+  const fb=e.target.closest('[data-filt],[data-sort]'); if(fb){ if(fb.dataset.filt) FILT=fb.dataset.filt; else SORT=fb.dataset.sort; document.querySelectorAll('[data-filt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filt===FILT)); document.querySelectorAll('[data-sort]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sort===SORT)); document.getElementById('grid').innerHTML=gridHTML(); return; }
   if(e.target.closest('#jopen')){ openJourney(); return; }
   const jo=document.getElementById('jov'); if(!jo.hidden){ if(e.target===jo||e.target.closest('#jclose')){ closeJourney(); return; }
     const jf=e.target.closest('[data-jf]'); if(jf){ const on=jf.getAttribute('aria-pressed')!=='true'; jo.querySelectorAll('[data-jf]').forEach(b=>b.setAttribute('aria-pressed','false')); jf.setAttribute('aria-pressed',on); jo.classList.remove('f-c','f-d'); if(on) jo.classList.add('f-'+jf.dataset.jf); return; }
