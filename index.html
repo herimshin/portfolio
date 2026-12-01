@@ -233,6 +233,7 @@ button.bx:hover b{color:var(--accent)}
 }
 @media (max-width:420px){ .grid{grid-template-columns:1fr} .tag{font-size:14px} }
 .foot{grid-column:1/-1;text-align:center;margin-top:120px;font-size:12px;color:var(--ink)}
+.pv .jwhy{display:none}.pv .ctl{justify-content:flex-start}
 </style>
 </head>
 <body>
@@ -309,10 +310,11 @@ const CASES = [
      'Annual CRM report and strategy proposal for Cartier.',
      'Business-impact analyses and technical manuals for digital rollouts such as a CRM tool and social login.',
      'Client studies and competitive benchmarks for luxury brands.',
+     'Estimated the e-commerce sales of competing luxury jewellers (Tiffany & Co., Bulgari) on Kakao Gift by collecting their stock every day with Python, and analysed their price positioning, the link between price and sales, customer reviews and content.',
      'A research report on luxury pop-up stores in Korea, end to end: planning, an Instagram data crawl over one year (July 2022 to June 2023), cleaning, analysis and writing.'
    ],
    res:'This work is what brought me to France.',
-   tools:['Excel','PowerPoint','Market research'],
+   tools:['Python','Excel','PowerPoint','Market research'],
    fig:'clients' },
  { id:'knitflow', yr:'2025–now', org:'Knitflow', place:'Paris', when:'Jan 2025 – now', role:'Founder · product owner, developer, designer', type:'Own product',
    title:'An app for crafters, by a crafter',
@@ -481,9 +483,10 @@ const FR_CASES = {
     did:['Le rapport CRM annuel et une proposition de stratégie pour Cartier.',
       'Des analyses d’impact business et des manuels techniques pour des déploiements digitaux, comme un outil CRM et le social login.',
       'Des études clients et des benchmarks concurrentiels pour des marques de luxe.',
+      'L’estimation des ventes e-commerce de joailliers de luxe concurrents (Tiffany & Co., Bulgari) sur Kakao Gift, par la collecte quotidienne de leurs stocks en Python, et l’analyse de leur positionnement prix, du lien prix–ventes, des avis clients et des contenus.',
       'Un rapport d’étude sur les pop-up stores du luxe en Corée, de bout en bout : cadrage, collecte de données Instagram sur un an (juillet 2022 – juin 2023), nettoyage, analyse et rédaction.'],
     res:'C’est ce travail qui m’a amenée en France.',
-    tools:['Excel','PowerPoint','Études de marché'] },
+    tools:['Python','Excel','PowerPoint','Études de marché'] },
   knitflow:{ role:'Fondatrice · product owner, développeuse, designer', type:'Produit personnel', when:'janv. 2025 – aujourd’hui',
     title:'Une application pour les passionnés de tricot, par une passionnée',
     q:'Les applications de tricot sont souvent chargées : boutique, fil social, publicités. Je voulais une application calme : le patron PDF, les compteurs de rangs, le stock de laine et les notes.',
@@ -550,11 +553,14 @@ const CARDS = [
 // Pricing variant: same site, served at /pricing/ (or ?focus=pricing). Reorders cards and reframes the intro around premium demand and pricing.
 const AF = /\/pricing\/?/.test(location.pathname) || /[?&]focus=pricing\b/.test(location.search);
 if(AF){
-  UI.en.intro=`I’m a <b>data analyst</b> who analyses <b>demand and pricing</b> for premium brands. At <span class="lk" data-to="richemont" role="link" tabindex="0">Richemont</span>, I tracked airport passenger traffic, duty-free sales and luxury price gaps across six currencies for the Group’s maisons. At <span class="lk" data-to="berluti" role="link" tabindex="0">Berluti</span> (LVMH), I produced client and sales reporting across regions. I also built <span class="lk" data-to="knitflow" role="link" tabindex="0">Knitflow</span>, an app for knitters.`;
-  UI.fr.intro=`Je suis <b>data analyst</b> et j’analyse la <b>demande et les prix</b> des marques premium. Chez <span class="lk" data-to="richemont" role="link" tabindex="0">Richemont</span>, j’ai suivi le trafic passagers des aéroports, les ventes duty free et les écarts de prix du luxe dans six devises pour les maisons du Groupe. Chez <span class="lk" data-to="berluti" role="link" tabindex="0">Berluti</span> (LVMH), j’ai produit le reporting clients et ventes sur plusieurs régions. J’ai aussi créé <span class="lk" data-to="knitflow" role="link" tabindex="0">Knitflow</span>, une application pour les tricoteurs.`;
-  const ORD=['richemont','forecast','asiance','berluti','knitflow','sncf','vix','thesis'];
+  UI.en.intro=`I’m a <b>data analyst</b> with experience in luxury brands’ market and client data, and I want to bring that understanding of <b>premium customers</b> to air travel. At <span class="lk" data-to="richemont" role="link" tabindex="0">Richemont</span>, I tracked airport passenger traffic, duty-free sales and prices across six currencies. At <span class="lk" data-to="asiance" role="link" tabindex="0">Asiance</span>, I estimated competitors’ e-commerce sales by tracking their stock every day with Python. I also built <span class="lk" data-to="knitflow" role="link" tabindex="0">Knitflow</span>, an iOS app, on my own with AI.`;
+  UI.fr.intro=`Je suis <b>data analyst</b>, avec une expérience des données marché et clients de marques de luxe, et je veux apporter cette compréhension des <b>clients premium</b> au transport aérien. Chez <span class="lk" data-to="richemont" role="link" tabindex="0">Richemont</span>, j’ai suivi le trafic passagers des aéroports, les ventes duty free et les prix dans six devises. Chez <span class="lk" data-to="asiance" role="link" tabindex="0">Asiance</span>, j’ai estimé les ventes e-commerce de concurrents en suivant leurs stocks chaque jour en Python. J’ai aussi créé <span class="lk" data-to="knitflow" role="link" tabindex="0">Knitflow</span>, une app iOS, seule et avec l’IA.`;
+  const ORD=['richemont','asiance','forecast','sncf','berluti','knitflow','vix','thesis'];
   CARDS.sort((a,b)=>(ORD.indexOf(a.id)+1||99)-(ORD.indexOf(b.id)+1||99));
-  CARDS.find(c=>c.id==='richemont').sub='Travel retail and pricing'; FR_CARDS.richemont.sub='Travel retail et prix';
+  const SUB={richemont:['Airport travel retail and pricing','Travel retail aéroport et prix'], asiance:['Competitor sales from stock data','Ventes concurrentes à partir des stocks'], knitflow:['An iOS app I built with AI','Une app iOS créée avec l’IA']};
+  for(const id in SUB){ CARDS.find(c=>c.id===id).sub=SUB[id][0]; FR_CARDS[id]=Object.assign({},FR_CARDS[id],{sub:SUB[id][1]}); }
+  CASES.find(c=>c.id==='knitflow').title='An iOS app I built and run on my own, with AI'; FR_CASES.knitflow.title='Une app iOS que j’ai créée et que je fais vivre seule, avec l’IA';
+  document.documentElement.classList.add('pv');
 }
 const FAVI = { richemont:'rm_icon', berluti:'berluti', asiance:'f_asiance', coloso:'f_coloso', thesis:'f_edhec', forecast:'f_edhec', vix:'f_edhec', sncf:'f_edhec', alarmy:'alarmy', knitflow:'knitflow' };
 
@@ -596,6 +602,7 @@ const META = {
   forecast:{y:'2026', d:202603, k:['ml','ana']},
   vix:{y:'2026', d:202612, k:['ml','ana']}
 };
+if(AF){ ['richemont','asiance','forecast'].forEach(id=>META[id].k.unshift('price')); META.knitflow.k=['ana']; META.thesis.k=['ml']; }
 let FILT='all', SORT='rel';
 function gridHTML(){
   const fr=LANG==='fr';
@@ -606,7 +613,7 @@ function gridHTML(){
 }
 function homeHTML(){
   const fr=LANG==='fr';
-  const F=[['all',fr?'Tous':'All'],['lux',fr?'Luxe':'Luxury'],['ana','Analytics'],['ml','Machine learning'],['craft',fr?'Artisanat':'Craft']];
+  const F=AF?[['all',fr?'Tous':'All'],['price',fr?'Prix':'Pricing'],['lux',fr?'Luxe':'Luxury'],['ana','Analytics'],['ml','Machine learning']]:[['all',fr?'Tous':'All'],['lux',fr?'Luxe':'Luxury'],['ana','Analytics'],['ml','Machine learning'],['craft',fr?'Artisanat':'Craft']];
   const S=[['rel',fr?'Sélection':'Featured'],['date',fr?'Récents':'Recent']];
   return `<div class="ctl"><button class="jwhy" id="jopen" aria-label="${fr?'Pourquoi le luxe, pourquoi la data ?':'Why luxury, why data?'}"><b aria-hidden="true">${[...(fr?'Pourquoi le luxe, pourquoi la data ?':'Why luxury, why data?')].map((ch,k)=>`<span style="animation-delay:${(k*0.035).toFixed(3)}s">${ch===' '?'&nbsp;':ch}</span>`).join('')}</b><i aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></i></button><div class="flt" role="group" aria-label="${fr?'Filtrer':'Filter'}">${F.map(([v,l])=>`<button data-filt="${v}" aria-pressed="${FILT===v}">${l}</button>`).join('')}</div>
 </div>
@@ -744,7 +751,7 @@ function figFor(id){
   if(k) return `<div class="cbox">${k.v()}</div>`;
   return `<div class="cbox"><div class="v paper logo" style="height:56%"><img src="${A.f_coloso}" alt="Coloso logo" style="width:56%"></div></div>`;
 }
-const KW={"richemont": {"en": ["Regular reporting", "Ad-hoc analyses", "auction results", "with Python", "from one week to one day"], "fr": ["reporting régulier", "analyses ad hoc", "ventes aux enchères de haute joaillerie", "en Python", "d’une semaine à une journée"]}, "berluti": {"en": ["Monthly and quarterly client and sales reports", "top management", "Ad-hoc", "CRM client data", "Europe, the US and APAC"], "fr": ["rapports mensuels et trimestriels clients et ventes", "analyses ad hoc", "données clients CRM", "l’Europe, les États-Unis et l’APAC"]}, "alarmy": {"en": ["A/B tests", "SQL on 100M+ rows", "product KPIs", "agile"], "fr": ["tests A/B", "SQL sur plus de 100 millions de lignes", "KPI produit", "agile"]}, "coloso": {"en": ["dashboards and reports", "cohort analyses in SQL and GA4", "90% year on year", "hooked on data"], "fr": ["dashboards et des rapports", "analyses de cohortes en SQL et GA4", "90 % sur un an", "la donnée m’a passionnée"]}, "asiance": {"en": ["Annual CRM report", "Cartier", "Business-impact analyses", "competitive benchmarks", "end to end"], "fr": ["rapport CRM annuel", "Cartier", "analyses d’impact business", "benchmarks concurrentiels", "de bout en bout"]}, "knitflow": {"en": ["paying subscribers", "Amplitude", "10,000 followers in about four weeks", "App of the Day in 151 countries"], "fr": ["abonnés payants", "Amplitude", "10 000 abonnés en environ quatre semaines", "« App du jour » dans 151 pays"]}, "thesis": {"en": ["pipeline", "computer-vision model", "Knitflow feature"], "fr": ["pipeline de collecte", "modèle de vision par ordinateur", "fonctionnalité de Knitflow"]}, "forecast": {"en": ["time-based validation", "Read the residuals", "Linear won", "RMSE of 4.20"], "fr": ["validation temporelle", "lecture des résidus", "Le linéaire l’emporte", "RMSE de 4,20"]}, "sncf": {"en": ["Tableau data model", "reliability rate", "R² 0.47 vs 0.36", "period switch", "five priority lines"], "fr": ["modèle de données Tableau", "taux de fiabilité", "R² 0,47 contre 0,36", "sélecteur de période", "cinq lignes prioritaires"]}, "vix": {"en": ["significance test", "115 fake regimes", "p = 0.85", "Coordinated the team review", "Neither hypothesis held"], "fr": ["test de significativité", "115 faux régimes", "p = 0,85", "coordination de la relecture", "Aucune des deux hypothèses"]}};
+const KW={"richemont": {"en": ["Regular reporting", "Ad-hoc analyses", "auction results", "with Python", "from one week to one day"], "fr": ["reporting régulier", "analyses ad hoc", "ventes aux enchères de haute joaillerie", "en Python", "d’une semaine à une journée"]}, "berluti": {"en": ["Monthly and quarterly client and sales reports", "top management", "Ad-hoc", "CRM client data", "Europe, the US and APAC"], "fr": ["rapports mensuels et trimestriels clients et ventes", "analyses ad hoc", "données clients CRM", "l’Europe, les États-Unis et l’APAC"]}, "alarmy": {"en": ["A/B tests", "SQL on 100M+ rows", "product KPIs", "agile"], "fr": ["tests A/B", "SQL sur plus de 100 millions de lignes", "KPI produit", "agile"]}, "coloso": {"en": ["dashboards and reports", "cohort analyses in SQL and GA4", "90% year on year", "hooked on data"], "fr": ["dashboards et des rapports", "analyses de cohortes en SQL et GA4", "90 % sur un an", "la donnée m’a passionnée"]}, "asiance": {"en": ["Annual CRM report", "Cartier", "stock every day with Python", "competitive benchmarks", "end to end"], "fr": ["rapport CRM annuel", "Cartier", "collecte quotidienne de leurs stocks en Python", "benchmarks concurrentiels", "de bout en bout"]}, "knitflow": {"en": ["paying subscribers", "Amplitude", "10,000 followers in about four weeks", "App of the Day in 151 countries"], "fr": ["abonnés payants", "Amplitude", "10 000 abonnés en environ quatre semaines", "« App du jour » dans 151 pays"]}, "thesis": {"en": ["pipeline", "computer-vision model", "Knitflow feature"], "fr": ["pipeline de collecte", "modèle de vision par ordinateur", "fonctionnalité de Knitflow"]}, "forecast": {"en": ["time-based validation", "Read the residuals", "Linear won", "RMSE of 4.20"], "fr": ["validation temporelle", "lecture des résidus", "Le linéaire l’emporte", "RMSE de 4,20"]}, "sncf": {"en": ["Tableau data model", "reliability rate", "R² 0.47 vs 0.36", "period switch", "five priority lines"], "fr": ["modèle de données Tableau", "taux de fiabilité", "R² 0,47 contre 0,36", "sélecteur de période", "cinq lignes prioritaires"]}, "vix": {"en": ["significance test", "115 fake regimes", "p = 0.85", "Coordinated the team review", "Neither hypothesis held"], "fr": ["test de significativité", "115 faux régimes", "p = 0,85", "coordination de la relecture", "Aucune des deux hypothèses"]}};
 function hlMaker(id){ const left=((KW[id]||{})[LANG]||[]).slice(); return s=>{ let h=esc(s); for(let k=0;k<left.length;k++){ const w=left[k]; if(!w) continue; const re=new RegExp(esc(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/ /g,'[ \u00a0]')); if(re.test(h)){ h=h.replace(re,m=>`<strong class="kw">${m}</strong>`); left[k]=null; } } return h; }; }
 function caseHTML(id){
   const i = CASES.findIndex(c=>c.id===id), c = caseL(CASES[i]);
