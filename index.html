@@ -611,8 +611,7 @@ function homeHTML(){
   const fr=LANG==='fr';
   const F=[['all',fr?'Tous':'All'],['lux',fr?'Luxe':'Luxury'],['ana','Analytics'],['ml','Machine learning'],['craft',fr?'Artisanat':'Craft']];
   const S=[['rel',fr?'Sélection':'Featured'],['date',fr?'Récents':'Recent']];
-  return `<div class="ctl"><div class="flt" role="group" aria-label="${fr?'Filtrer':'Filter'}">${F.map(([v,l])=>`<button data-filt="${v}" aria-pressed="${FILT===v}">${l}</button>`).join('')}</div>
-    <button class="jbtn" id="jopen">${fr?'Mon parcours':'How I got here'} <span aria-hidden="true">→</span></button>
+  return `<div class="ctl"><button class="jbtn" id="jopen">${fr?'Pourquoi le luxe, pourquoi la data':'Why luxury, why data'} <span aria-hidden="true">→</span></button><div class="flt" role="group" aria-label="${fr?'Filtrer':'Filter'}">${F.map(([v,l])=>`<button data-filt="${v}" aria-pressed="${FILT===v}">${l}</button>`).join('')}</div>
 </div>
   <div class="grid" id="grid">${gridHTML()}</div>`;
 }
@@ -837,6 +836,7 @@ document.addEventListener('click', async e=>{
 document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeJourney(); const t=e.target.closest&&e.target.closest('.lk'); if(t && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); go(t.dataset.to); } });
 window.addEventListener('hashchange',()=>{ const v=location.hash.slice(1)||'home'; if(v!==cur) go(v); });
 go(location.hash.slice(1)||'home');
+
 </script>
 
 </body>
