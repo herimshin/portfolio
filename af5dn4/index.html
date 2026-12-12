@@ -21,6 +21,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 .page{max-width:1360px;margin:0 auto;display:grid;grid-template-columns:340px minmax(0,1fr);gap:72px;padding:56px max(40px,env(safe-area-inset-right,0px)) 72px max(40px,env(safe-area-inset-left,0px))}
 .side{position:sticky;top:56px;align-self:start;padding-top:8px}
+.side .qr{display:flex;align-items:center;gap:14px;margin-top:28px;color:var(--mute);font-size:13px;text-decoration:none}.side .qr svg{width:96px;height:96px;flex:0 0 96px;display:block;background:#fff}.side .qr:hover span{color:var(--ink)}
 .me{display:flex;align-items:center;gap:12px}
 .me img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:center}
 .me b{display:block;font-weight:500;font-size:17px;color:var(--ink);line-height:1.25}
@@ -604,6 +605,10 @@ if(AF){
 }
 // Data science variant: same site, served at /lv3k8p/. Leads with the thesis model, then client data and experiments.
 const LV = /\/lv3k8p\/?/.test(location.pathname);
+// EDHEC Forum variant: same as the main page, plus a LinkedIn QR code at the bottom of the side column. Served at /ef9w3t/.
+const EF = /\/ef9w3t\/?/.test(location.pathname);
+const QR_LI = `<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges"><path stroke="#111111" d="M0 0.5h7m1 0h3m2 0h1m2 0h5m1 0h7M0 1.5h1m5 0h1m1 0h2m3 0h1m2 0h1m1 0h1m3 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m2 0h1m3 0h1m2 0h1m1 0h1m3 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h2m2 0h1m4 0h1m4 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m3 0h2m1 0h4m2 0h1m2 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m4 0h1m2 0h1m1 0h1m1 0h2m2 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h1m4 0h2m2 0h3M0 8.5h1m1 0h2m1 0h3m1 0h2m1 0h6m4 0h1m2 0h1m1 0h2M1 9.5h1m2 0h2m1 0h2m1 0h1m5 0h4m1 0h4m3 0h1M1 10.5h2m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m1 0h5m1 0h2M0 11.5h1m1 0h1m2 0h1m1 0h10m1 0h1m1 0h1m1 0h3m3 0h1M0 12.5h4m2 0h1m4 0h1m3 0h3m1 0h1m5 0h2M0 13.5h3m1 0h2m1 0h1m4 0h2m1 0h2m2 0h1m2 0h2m2 0h3M0 14.5h1m1 0h3m1 0h2m1 0h1m1 0h2m1 0h1m4 0h2m2 0h2m1 0h3M0 15.5h1m6 0h2m4 0h1m1 0h2m6 0h2m2 0h1M2 16.5h1m2 0h3m4 0h1m2 0h1m2 0h4m2 0h2m1 0h1M3 17.5h3m7 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3M0 18.5h1m4 0h3m1 0h2m4 0h3m4 0h2m2 0h1M2 19.5h3m3 0h2m2 0h1m4 0h1m4 0h1m3 0h1M1 20.5h2m1 0h1m1 0h1m1 0h2m2 0h2m1 0h3m1 0h8M8 21.5h1m1 0h1m2 0h2m1 0h3m1 0h1m3 0h5M0 22.5h7m1 0h2m1 0h3m4 0h3m1 0h1m1 0h2m1 0h1M0 23.5h1m5 0h1m1 0h1m3 0h1m2 0h2m1 0h1m1 0h1m3 0h2m1 0h2M0 24.5h1m1 0h3m1 0h1m3 0h3m1 0h4m2 0h5m1 0h1M0 25.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h3m2 0h3m2 0h2m2 0h1M0 26.5h1m1 0h3m1 0h1m1 0h3m1 0h1m10 0h1m2 0h1m1 0h1M0 27.5h1m5 0h1m3 0h1m1 0h1m1 0h3m1 0h1m1 0h4m1 0h1m1 0h1M0 28.5h7m1 0h1m1 0h1m1 0h3m3 0h5m2 0h1m1 0h1"/></svg>
+`;
 if(LV){
   UI.en.intro=`I’m a <b>data science</b> student at EDHEC with <b>luxury domain knowledge</b> in client and marketing data, from <span class="lk" data-to="richemont" role="link" tabindex="0">Richemont</span> and <span class="lk" data-to="berluti" role="link" tabindex="0">Berluti</span>. I build <b>machine learning</b> that augments craft, like a computer-vision model that counts the stitches on the needle.`;
   UI.fr.intro=`Je suis étudiante en <b>data science</b> à l’EDHEC, avec une <b>connaissance métier du luxe</b> en données clients et marketing, acquise chez <span class="lk" data-to="richemont" role="link" tabindex="0">Richemont</span> et <span class="lk" data-to="berluti" role="link" tabindex="0">Berluti</span>. Je construis du <b>machine learning</b> qui augmente l’artisanat, comme un modèle de vision qui compte les mailles sur l’aiguille.`;
@@ -627,6 +632,7 @@ function sideHTML(){
   </ul>
   <p class="cap">${T('toolsCap')}</p>
   <p class="tools">${T('tools')}</p>
+  ${EF?`<a class="qr" href="https://www.linkedin.com/in/herimshin" target="_blank" rel="noopener">${QR_LI}<span>${LANG==='fr'?'Scannez pour mon LinkedIn':'Scan for my LinkedIn'}</span></a>`:''}
 `;
 }
 const TL = [
