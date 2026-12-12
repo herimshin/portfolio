@@ -589,7 +589,45 @@ if(AF){
   { const rc=CASES.find(c=>c.id==='richemont'); rc.did=['Competitor price analysis: product-level price dashboards for competing luxury brands, and price gaps between countries across six currencies, including the exchange-rate effect.', rc.did[0], 'Ad-hoc analyses on retail distribution, visual merchandising, pop-up stores and hospitality.', rc.did[2]];
     const rf=FR_CASES.richemont; rf.did=['Analyse des prix concurrents : dashboards de prix au niveau produit pour des marques de luxe concurrentes, et écarts de prix entre pays dans six devises, effet de change compris.', rf.did[0], 'Des analyses ad hoc sur la distribution retail, le visual merchandising, les pop-up stores et l’hôtellerie.', rf.did[2]]; }
   document.documentElement.classList.add('pv');
-} else { [CARDS,CASES].forEach(L=>{ const n=L.findIndex(c=>c.id==='route'); if(n>=0) L.splice(n,1); }); }
+}
+if(!AF){ [CARDS,CASES].forEach(L=>{ const n=L.findIndex(c=>c.id==='route'); if(n>=0) L.splice(n,1); }); }
+// Data science variant: same site, served at /lv3k8p/. Leads with the thesis model, then client data and experiments.
+const LV = /\/lv3k8p\/?/.test(location.pathname);
+if(LV){
+  UI.en.intro=`I’m a <b>data analyst</b> working with <b>luxury client data</b>, and I build <b>machine learning</b> models. For my EDHEC thesis, I proposed, benchmarked and shipped a computer-vision model into an iOS app. At <span class="lk" data-to="berluti" role="link" tabindex="0">Berluti</span>, I analysed CRM data with the regional CRM teams. At <span class="lk" data-to="alarmy" role="link" tabindex="0">Alarmy</span>, I designed A/B tests for an app with more than 10 million monthly users.`;
+  UI.fr.intro=`Je suis <b>data analyst</b>, je travaille sur les <b>données clients du luxe</b> et je construis des modèles de <b>machine learning</b>. Pour mon mémoire à l’EDHEC, j’ai proposé, évalué et intégré un modèle de vision dans une application iOS. Chez <span class="lk" data-to="berluti" role="link" tabindex="0">Berluti</span>, j’ai analysé les données CRM avec les équipes CRM régionales. Chez <span class="lk" data-to="alarmy" role="link" tabindex="0">Alarmy</span>, j’ai conçu des tests A/B pour une application de plus de 10 millions d’utilisateurs mensuels.`;
+  UI.en.note='Live stitches on the needle, marked one by one. All results are preliminary (development set).';
+  UI.fr.note='Mailles en cours sur l’aiguille, marquées une à une. Tous les résultats sont préliminaires (jeu de développement).';
+  CARDS.push({ id:'alarmy', tag:'IT Start-up', name:'Alarmy', sub:'A/B tests, 10M+ monthly users', v:()=>`<div class="v kfl"><div class="ico"><img src="${A.alarmy}" alt="Alarmy app icon"></div></div>` });
+  const ORD=['thesis','berluti','alarmy','richemont','asiance','forecast','knitflow','sncf','vix'];
+  CARDS.sort((a,b)=>(ORD.indexOf(a.id)+1||99)-(ORD.indexOf(b.id)+1||99));
+  const NM={thesis:['Scan to Count, my thesis model','Scan to Count, le modèle de mon mémoire']};
+  for(const id in NM){ CARDS.find(c=>c.id===id).name=NM[id][0]; FR_CARDS[id]=Object.assign({},FR_CARDS[id],{name:NM[id][1]}); }
+  const SUB={thesis:['Proposed, benchmarked, shipped in an iOS app','Proposé, évalué, intégré dans une app iOS'], berluti:['CRM and client data','Données CRM et clients'], alarmy:['A/B tests, 10M+ monthly users','Tests A/B, 10 M+ utilisateurs mensuels'], asiance:['Client projects, incl. a CRM report for Cartier','Projets clients, dont un rapport CRM pour Cartier'], knitflow:['Built solo with AI, App of the Day in 151 countries','Créée seule avec l’IA, App du jour dans 151 pays']};
+  for(const id in SUB){ CARDS.find(c=>c.id===id).sub=SUB[id][0]; FR_CARDS[id]=Object.assign({},FR_CARDS[id],{sub:SUB[id][1]}); }
+  CASES.find(c=>c.id==='knitflow').title='An iOS app I built and run on my own, with AI'; FR_CASES.knitflow.title='Une app iOS que j’ai créée et que je fais vivre seule, avec l’IA';
+  Object.assign(CASES.find(c=>c.id==='thesis'),{ when:'In progress',
+    title:'Proposing, testing and shipping a vision model',
+    q:'Knitters count the live stitches on their needle and cable by hand, and lose their place. Can a model count them from one photo, reliably enough to ship in an app?',
+    did:['Proposed Kosem, a heatmap model (ResNet-18 with a feature pyramid, PyTorch, focal loss), trained on the public KnittingStitches dataset, then fine-tuned on my own annotated photos from participants.',
+      'Evaluated it with grouped 5-fold cross-validation, a decision threshold tuned on inner validation folds, and group bootstrap confidence intervals with paired differences.',
+      'Benchmarked it against Molmo2, an open-source vision-language model, used zero-shot.',
+      'Added uncertainty estimates (selective prediction, split conformal) so the app can tell when it is not sure.',
+      'Exported the model to Core ML and integrated it into a test build of my iOS app, Knitflow.'],
+    res:'Preliminary results on the development set: F1 of 0.83 [0.78, 0.86] for Kosem, against 0.49 for Molmo2 on cropped images. The test set stays locked until the analysis plan is final. Defence in June 2027.',
+    tools:['Python','PyTorch','Core ML','Swift'] });
+  FR_CASES.thesis=Object.assign({},FR_CASES.thesis,{ when:'En cours',
+    title:'Proposer, tester et déployer un modèle de vision',
+    q:'Les tricoteurs comptent à la main les mailles en cours sur l’aiguille et le câble, et perdent le fil. Un modèle peut-il les compter sur une seule photo, assez bien pour être intégré dans une app ?',
+    did:['La proposition de Kosem, un modèle à heatmaps (ResNet-18 avec pyramide de features, PyTorch, focal loss), entraîné sur le jeu public KnittingStitches puis fine-tuné sur mes propres photos annotées de participants.',
+      'L’évaluation par validation croisée à 5 plis par groupe, avec un seuil de décision réglé sur des plis de validation internes et des intervalles de confiance par bootstrap par groupe, avec différences appariées.',
+      'Un benchmark face à Molmo2, un modèle vision-langage open source, utilisé en zero-shot.',
+      'L’estimation de l’incertitude (prédiction sélective, conformal prediction) pour que l’app sache quand elle n’est pas sûre.',
+      'L’export du modèle en Core ML et son intégration dans une version de test de mon app iOS, Knitflow.'],
+    res:'Résultats préliminaires sur le jeu de développement : F1 de 0,83 [0,78 ; 0,86] pour Kosem, contre 0,49 pour Molmo2 sur images recadrées. Le jeu de test reste verrouillé jusqu’à la finalisation du plan d’analyse. Soutenance en juin 2027.',
+    tools:['Python','PyTorch','Core ML','Swift'] });
+  document.documentElement.classList.add('pv');
+}
 const FAVI = { richemont:'rm_icon', berluti:'berluti', asiance:'f_asiance', coloso:'f_coloso', thesis:'f_edhec', forecast:'f_edhec', route:'f_route', vix:'f_edhec', sncf:'f_edhec', alarmy:'alarmy', knitflow:'knitflow' };
 
 function lngHTML(){ return `<button data-lang="en" class="${LANG==='en'?'on':''}">EN</button><button data-lang="fr" class="${LANG==='fr'?'on':''}">FR</button>`; }
@@ -632,6 +670,7 @@ const META = {
   vix:{y:'2026', d:202612, k:['ml','ana']}
 };
 if(AF){ ['richemont','asiance','forecast'].forEach(id=>META[id].k.unshift('price')); META.knitflow.k=['ana']; META.thesis.k=['ml']; }
+if(LV){ META.alarmy={y:'2022–23', d:202301, k:['crm','ana']}; ['berluti','asiance'].forEach(id=>META[id].k.push('crm')); META.knitflow.k=['ana']; META.thesis.k=['ml']; }
 let FILT='all', SORT='rel';
 function gridHTML(){
   const fr=LANG==='fr';
@@ -643,7 +682,7 @@ function gridHTML(){
 }
 function homeHTML(){
   const fr=LANG==='fr';
-  const F=AF?[['all',fr?'Tous':'All'],['price',fr?'Prix':'Pricing'],['lux',fr?'Luxe':'Luxury'],['ana','Analytics'],['ml','Machine learning']]:[['all',fr?'Tous':'All'],['lux',fr?'Luxe':'Luxury'],['ana','Analytics'],['ml','Machine learning'],['craft',fr?'Artisanat':'Craft']];
+  const F=LV?[['all',fr?'Tous':'All'],['ml','Machine learning'],['crm',fr?'Données clients':'Client data'],['lux',fr?'Luxe':'Luxury'],['ana','Analytics']]:AF?[['all',fr?'Tous':'All'],['price',fr?'Prix':'Pricing'],['lux',fr?'Luxe':'Luxury'],['ana','Analytics'],['ml','Machine learning']]:[['all',fr?'Tous':'All'],['lux',fr?'Luxe':'Luxury'],['ana','Analytics'],['ml','Machine learning'],['craft',fr?'Artisanat':'Craft']];
   const S=[['rel',fr?'Sélection':'Featured'],['date',fr?'Récents':'Recent']];
   return `<div class="ctl"><button class="jwhy" id="jopen" aria-label="${fr?'Pourquoi le luxe, pourquoi la data ?':'Why luxury, why data?'}"><b aria-hidden="true">${[...(fr?'Pourquoi le luxe, pourquoi la data ?':'Why luxury, why data?')].map((ch,k)=>`<span style="animation-delay:${(k*0.035).toFixed(3)}s">${ch===' '?'&nbsp;':ch}</span>`).join('')}</b><i aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></i></button><div class="flt" role="group" aria-label="${fr?'Filtrer':'Filter'}">${F.map(([v,l])=>`<button data-filt="${v}" aria-pressed="${FILT===v}">${l}</button>`).join('')}</div>
 </div>
@@ -779,11 +818,13 @@ function figFor(id){
   if(id==='knitflow') return `<div class="cbox"><div class="v phones"><img src="${A.kf_projects}" alt=""><img src="${A.kf_patterns}" alt="Knitflow app screens"><img src="${A.kf_yarn}" alt=""></div></div>`;
   if(id==='thesis') return `<div class="cbox thc"><img src="${A.t_cover}" alt="Live stitches on the needle, each one marked and counted: 20 stitches"></div><p class="note">${T('note')}</p>`;
   if(id==='asiance') return `<div class="cbox rep"><img src="${A.as_p1}" alt="Asiance report on pop-up strategies in luxury, cover"><img src="${A.as_p3}" alt="Report page: pop-up store search trend in Korea by age group, and share of Gen Z who visited a pop-up"></div><p class="note">${T('repnote')}</p>`;
+  if(id==='alarmy') return `<div class="cbox"><div class="v paper logo" style="height:56%"><img src="${A.alarmy}" alt="Alarmy logo" style="width:44%"></div></div>`;
   if(k) return `<div class="cbox">${k.v()}</div>`;
   return `<div class="cbox"><div class="v paper logo" style="height:56%"><img src="${A.f_coloso}" alt="Coloso logo" style="width:56%"></div></div>`;
 }
 const KW={"route": {"en": ["652 routes", "pricing power", "two thirds", "between $238 and $255", "playbook"], "fr": ["652 routes", "pouvoir de prix", "deux tiers", "entre 238 $ et 255 $", "playbook par route"]}, "richemont": {"en": ["Regular reporting", "Ad-hoc analyses", "auction results", "with Python", "from one week to one day"], "fr": ["reporting régulier", "analyses ad hoc", "ventes aux enchères de haute joaillerie", "en Python", "d’une semaine à une journée"]}, "berluti": {"en": ["Monthly and quarterly client and sales reports", "top management", "Ad-hoc", "CRM client data", "asking demanding questions"], "fr": ["rapports mensuels et trimestriels clients et ventes", "analyses ad hoc", "données clients CRM", "questions exigeantes"]}, "alarmy": {"en": ["A/B tests", "SQL on 100M+ rows", "product KPIs", "agile"], "fr": ["tests A/B", "SQL sur plus de 100 millions de lignes", "KPI produit", "agile"]}, "coloso": {"en": ["dashboards and reports", "cohort analyses in SQL and GA4", "90% year on year", "hooked on data"], "fr": ["dashboards et des rapports", "analyses de cohortes en SQL et GA4", "90 % sur un an", "la donnée m’a passionnée"]}, "asiance": {"en": ["Client projects for luxury houses", "stock every day with Python", "competitive benchmarks", "end to end"], "fr": ["projets clients pour des maisons de luxe", "collecte quotidienne de leurs stocks en Python", "benchmarks concurrentiels", "de bout en bout"]}, "knitflow": {"en": ["paying subscribers", "Amplitude", "10,000 followers in about four weeks", "App of the Day in 151 countries"], "fr": ["abonnés payants", "Amplitude", "10 000 abonnés en environ quatre semaines", "« App du jour » dans 151 pays"]}, "thesis": {"en": ["pipeline", "computer-vision model", "Knitflow feature"], "fr": ["pipeline de collecte", "modèle de vision par ordinateur", "fonctionnalité de Knitflow"]}, "forecast": {"en": ["time-based validation", "Read the residuals", "Linear won", "RMSE of 4.20"], "fr": ["validation temporelle", "lecture des résidus", "Le linéaire l’emporte", "RMSE de 4,20"]}, "sncf": {"en": ["Tableau data model", "reliability rate", "R² 0.47 vs 0.36", "period switch", "five priority lines"], "fr": ["modèle de données Tableau", "taux de fiabilité", "R² 0,47 contre 0,36", "sélecteur de période", "cinq lignes prioritaires"]}, "vix": {"en": ["significance test", "115 fake regimes", "p = 0.85", "Coordinated the team review", "Neither hypothesis held"], "fr": ["test de significativité", "115 faux régimes", "p = 0,85", "coordination de la relecture", "Aucune des deux hypothèses"]}};
 if(AF){ KW.richemont.en.unshift('Competitor price analysis'); KW.richemont.fr.unshift('Analyse des prix concurrents'); }
+if(LV){ KW.thesis={en:['Kosem','grouped 5-fold cross-validation','Molmo2','Core ML','F1 of 0.83'],fr:['Kosem','validation croisée à 5 plis par groupe','Molmo2','Core ML','F1 de 0,83']}; }
 function hlMaker(id){ const left=((KW[id]||{})[LANG]||[]).slice(); return s=>{ let h=esc(s); for(let k=0;k<left.length;k++){ const w=left[k]; if(!w) continue; const re=new RegExp(esc(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/ /g,'[ \u00a0]')); if(re.test(h)){ h=h.replace(re,m=>`<strong class="kw">${m}</strong>`); left[k]=null; } } return h; }; }
 function caseHTML(id){
   const i = CASES.findIndex(c=>c.id===id), c = caseL(CASES[i]);
