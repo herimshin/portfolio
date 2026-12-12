@@ -612,7 +612,6 @@ if(LV){
   const SUB={berluti:['CRM and client data','Données CRM et clients'], alarmy:['A/B tests, 10M+ monthly users','Tests A/B, 10 M+ utilisateurs mensuels'], asiance:['Client projects, incl. a CRM report for Cartier','Projets clients, dont un rapport CRM pour Cartier'], knitflow:['Built solo with AI, App of the Day in 151 countries','Créée seule avec l’IA, App du jour dans 151 pays']};
   for(const id in SUB){ CARDS.find(c=>c.id===id).sub=SUB[id][0]; FR_CARDS[id]=Object.assign({},FR_CARDS[id],{sub:SUB[id][1]}); }
   CASES.find(c=>c.id==='knitflow').title='An iOS app I built and run on my own, with AI'; FR_CASES.knitflow.title='Une app iOS que j’ai créée et que je fais vivre seule, avec l’IA';
-  document.documentElement.classList.add('pv');
 }
 const FAVI = { richemont:'rm_icon', berluti:'berluti', asiance:'f_asiance', coloso:'f_coloso', thesis:'f_edhec', forecast:'f_edhec', route:'f_route', vix:'f_edhec', sncf:'f_edhec', alarmy:'alarmy', knitflow:'knitflow' };
 
