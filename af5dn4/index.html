@@ -607,11 +607,12 @@ if(LV){
   UI.en.intro=`I’m a <b>data analyst</b> working with <b>luxury client data</b>, and I build <b>machine learning</b> models. For my EDHEC thesis, I proposed, benchmarked and built a computer-vision model for my iOS app. At <span class="lk" data-to="berluti" role="link" tabindex="0">Berluti</span>, I analysed CRM data with the regional CRM teams. At <span class="lk" data-to="alarmy" role="link" tabindex="0">Alarmy</span>, I designed A/B tests for an app with more than 10 million monthly users.`;
   UI.fr.intro=`Je suis <b>data analyst</b>, je travaille sur les <b>données clients du luxe</b> et je construis des modèles de <b>machine learning</b>. Pour mon mémoire à l’EDHEC, j’ai proposé, évalué et construit un modèle de vision pour mon application iOS. Chez <span class="lk" data-to="berluti" role="link" tabindex="0">Berluti</span>, j’ai analysé les données CRM avec les équipes CRM régionales. Chez <span class="lk" data-to="alarmy" role="link" tabindex="0">Alarmy</span>, j’ai conçu des tests A/B pour une application de plus de 10 millions d’utilisateurs mensuels.`;
   CARDS.push({ id:'alarmy', tag:'IT Start-up', name:'Alarmy', sub:'A/B tests, 10M+ monthly users', v:()=>`<div class="v kfl"><div class="ico"><img src="${A.alarmy}" alt="Alarmy app icon"></div></div>` });
-  const ORD=['thesis','berluti','alarmy','richemont','asiance','forecast','route','knitflow','sncf','vix'];
+  const ORD=['thesis','richemont','berluti','sncf','asiance','forecast','route','vix','alarmy'];
   CARDS.sort((a,b)=>(ORD.indexOf(a.id)+1||99)-(ORD.indexOf(b.id)+1||99));
   const SUB={berluti:['CRM and client data','Données CRM et clients'], alarmy:['A/B tests, 10M+ monthly users','Tests A/B, 10 M+ utilisateurs mensuels'], asiance:['Client projects, incl. a CRM report for Cartier','Projets clients, dont un rapport CRM pour Cartier'], knitflow:['Built solo with AI, App of the Day in 151 countries','Créée seule avec l’IA, App du jour dans 151 pays']};
   for(const id in SUB){ CARDS.find(c=>c.id===id).sub=SUB[id][0]; FR_CARDS[id]=Object.assign({},FR_CARDS[id],{sub:SUB[id][1]}); }
   CASES.find(c=>c.id==='knitflow').title='An iOS app I built and run on my own, with AI'; FR_CASES.knitflow.title='Une app iOS que j’ai créée et que je fais vivre seule, avec l’IA';
+  { const n=CARDS.findIndex(c=>c.id==='knitflow'); if(n>=0) CARDS.splice(n,1); }
   document.documentElement.classList.add('pv');
 }
 const FAVI = { richemont:'rm_icon', berluti:'berluti', asiance:'f_asiance', coloso:'f_coloso', thesis:'f_edhec', forecast:'f_edhec', route:'f_route', vix:'f_edhec', sncf:'f_edhec', alarmy:'alarmy', knitflow:'knitflow' };
